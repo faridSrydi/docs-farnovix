@@ -80,7 +80,7 @@ Jakarta, Desember 2026
   - 3.2 *Use Case Diagram*
   - 3.3 Perancangan Arsitektur *Microservices* (5 Layer)
   - 3.4 Perancangan Komunikasi dan Kontrak Layanan (*Service Contract*)
-  - 3.5 *Activity Diagram* Alur Bisnis & Pemulihan Kegagalan
+  - 3.5 *Activity Diagram* Alur Proses Sistem dan Pemulihan Kegagalan
   - 3.6 *Sequence Diagram* & *State Diagram* Alur Transaksi Kritis
   - 3.7 Perancangan Basis Data (*Database-per-Service*)
   - 3.8 Perancangan Infrastruktur (*Deployment Diagram*)
@@ -101,12 +101,12 @@ Jakarta, Desember 2026
 
 ## DAFTAR GAMBAR
 
-- **Gambar 3.1** *Use Case Diagram* Platform *Ticketing Event* FARNOVIX
+- **Gambar 3.1** *Use Case Diagram* Sistem *Ticketing Event* FARNOVIX
 - **Gambar 3.2** Arsitektur *Microservices* 5-Layer Platform FARNOVIX
 - **Gambar 3.3** Topologi *Event-Driven Messaging* RabbitMQ & *Transactional Outbox*
-- **Gambar 3.4** *Activity Diagram* Pemesanan Tiket, *Redis Distributed Lock*, *Midtrans Snap*, & Pemulihan Kegagalan
-- **Gambar 3.5** *Activity Diagram* Registrasi & Autentikasi Pengguna (Turnstile, Email OTP, & Google OAuth 2.0)
-- **Gambar 3.6** *Activity Diagram* Verifikasi & *Check-in* QR Code E-Ticket (Staff)
+- **Gambar 3.4** *Activity Diagram* Pemesanan Tiket, Penguncian Kuota Terdistribusi, dan Pemulihan Antrean Pesan
+- **Gambar 3.5** *Activity Diagram* Registrasi dan Autentikasi Pengguna
+- **Gambar 3.6** *Activity Diagram* Pemindaian dan Validasi Tiket Elektronik
 - **Gambar 3.7** *Sequence Diagram* Checkout, *Redis Distributed Lock*, Midtrans Snap, & Penerbitan E-Ticket Asinkron
 - **Gambar 3.8** *Sequence Diagram* Verifikasi & *Check-in* QR Code HMAC-SHA256 (Staff)
 - **Gambar 3.9** *State Diagram* Siklus Hidup Pesanan & Pelepasan Kuota
@@ -279,10 +279,10 @@ Platform **FARNOVIX** melayani empat peran pengguna dengan pembatasan hak akses 
 
 | Aktor | Hak Akses & Peran Utama |
 | :--- | :--- |
-| **1. *Guest / Customer*** | Menjelajahi katalog *event*, mencari berdasarkan kategori/kota, mendaftar via Email OTP atau Google OAuth 2.0, melakukan pemesanan tiket (*checkout* 5 langkah + voucher), membayar via Midtrans Snap, melihat/mengunduh/mencetak *E-Ticket* Portrait Multi-QR (`1 tiket = 1 QR`), serta mengajukan *refund*. |
-| **2. *Event Organizer*** | Mengelola profil penyelenggara (`PT Farnovix Ticketing`), membuat dan mempublikasikan *event*, mengatur kategori dan kuota tiket, membuat kode *voucher* promo, mengirim tiket undangan, mengelola akun staf *check-in*, memantau penjualan *real-time*, dan mengajukan pencairan dana (*withdrawal*). |
-| **3. *Check-in Staff*** | Masuk ke panel staf *mobile-first*, memilih *event* yang ditugaskan, memindai *QR Code* *e-ticket* via kamera WebRTC atau input kode manual untuk verifikasi kriptografi HMAC-SHA256 dan *check-in* atomik sekali pakai, serta memantau riwayat pemindaian. |
-| **4. *Administrator*** | Mengelola seluruh pengguna, *organizer*, *event*, kategori, CMS *Storefront* & Blog, transaksi & persetujuan *refund*, pencairan dana, *audit log*, serta memantau kesehatan dan simulasi topologi *microservices* secara *real-time* melalui konsol 2D/3D **Live System Architecture (`/arct`)**. |
+| **1. Pelanggan (*Customer*)** | Melakukan registrasi dan login akun, menjelajahi katalog acara, memesan dan membayar tiket melalui *Midtrans Snap*, menerapkan kode *voucher*, mengelola tiket elektronik (*melihat, mengunduh, mencetak Multi-QR*), serta mengajukan pengembalian dana (*refund*). *(Pengunjung tanpa akun tetap dapat menjelajahi katalog dan mencari pesanan tamu).* |
+| **2. Penyelenggara Acara (*Event Organizer*)** | Melakukan registrasi dan login penyelenggara (`PT Farnovix Ticketing`), mengelola data acara dan kuota kategori tiket, mengelola *voucher* promosi dan tiket undangan, mengelola akun staf pemeriksa tiket, memantau laporan penjualan, serta mengajukan pencairan dana (*withdrawal*). |
+| **3. Staf Pemeriksa Tiket (*Check-in Staff*)** | Melakukan login ke antarmuka pemindai *mobile*, memindai dan memvalidasi kode QR tiket elektronik menggunakan tanda tangan kriptografi HMAC-SHA256 secara atomik sekali pakai, memantau riwayat pemeriksaan tiket, serta memperbarui kata sandi akun. |
+| **4. Administrator** | Melakukan login konsol administrasi, mengelola pengguna, penyelenggara, acara, kategori, serta konten *storefront* dan blog, memverifikasi pengembalian dana dan pencairan saldo, memeriksa *audit log*, serta memantau kesehatan dan topologi *microservices* secara *real-time* (`/arct`). |
 
 ### 3.1.2 Kebutuhan Fungsional & Non-Fungsional
 
@@ -302,56 +302,81 @@ Platform **FARNOVIX** melayani empat peran pengguna dengan pembatasan hak akses 
 
 ## 3.2 *Use Case Diagram*
 
-Diagram *Use Case* berikut menggambarkan interaksi keempat aktor terhadap fitur-fitur utama pada sistem **FARNOVIX**:
+Pemodelan fungsional sistem **FARNOVIX** disusun mengikuti standar *Unified Modeling Language* (UML 2.5), di mana setiap *use case* direpresentasikan menggunakan frasa kata kerja aktif transitif di dalam batas sistem (*system boundary*). Seluruh keempat aktor (**Pelanggan**, **Penyelenggara Acara**, **Staf Pemeriksa Tiket**, dan **Administrator**) terhubung secara terpusat pada *use case* **Melakukan Login** untuk mengakses fitur sesuai hak akses RBAC masing-masing, dilengkapi relasi ketergantungan wajib (`«include»`) dan perluasan opsional (`«extend»`):
 
 ```mermaid
 flowchart LR
-    GUEST(["Guest / Customer"])
-    ORG(["Event Organizer"])
-    STAFF(["Check-in Staff"])
-    ADMIN(["Administrator"])
+    CUST["Pelanggan (Customer)"]
+    ORG["Penyelenggara Acara (Event Organizer)"]
+    STAFF["Staf Pemeriksa Tiket (Check-in Staff)"]
+    ADMIN["Administrator"]
 
-    subgraph SYS["Sistem Platform Ticketing Event FARNOVIX"]
-        UC1["Jelajah Event, Filter Kota & Kategori"]
-        UC2["Registrasi Email OTP / Login / Google OAuth"]
-        UC3["Checkout 5-Step, Voucher & Midtrans Snap"]
-        UC4["Lihat, Unduh PNG & Cetak Multi-QR E-Ticket"]
-        UC5["Pengajuan Refund & Cari Tiket Tamu"]
+    subgraph SYS["Sistem Ticketing Event FARNOVIX"]
+        UC01(["Melakukan Login"])
+        UC02(["Melakukan Registrasi Akun"])
+        UC02A(["Memverifikasi Kode OTP Email"])
 
-        UC6["Kelola Event, Kuota Tiket & Voucher"]
-        UC7["Kelola Staf Check-in & Tiket Undangan"]
-        UC8["Pantau Penjualan, Saldo & Pencairan Dana"]
+        UC03(["Menjelajahi Katalog Acara"])
+        UC04(["Memesan Tiket Acara"])
+        UC04A(["Melakukan Pembayaran Tiket"])
+        UC04B(["Menerapkan Kode Voucher"])
+        UC05(["Mengelola Tiket Elektronik"])
+        UC06(["Mengajukan Pengembalian Dana"])
 
-        UC9["Scan Kamera WebRTC / Input Kode QR HMAC"]
-        UC10["Lihat Riwayat Check-in & Ganti Password"]
+        UC07(["Mengelola Data Acara dan Kuota Tiket"])
+        UC08(["Mengelola Voucher dan Tiket Undangan"])
+        UC09(["Mengelola Akun Staf Pemeriksa"])
+        UC10(["Memantau Penjualan dan Pencairan Dana"])
 
-        UC11["Kelola Pengguna, Organizer, Event & CMS"]
-        UC12["Persetujuan Refund, Payout & Audit Log"]
-        UC13["Monitor Kesehatan & Live Architecture /arct"]
+        UC11(["Memindai dan Memvalidasi Kode QR Tiket"])
+        UC12(["Memantau Riwayat Pemeriksaan Tiket"])
+
+        UC13(["Mengelola Pengguna, Acara, dan Konten"])
+        UC14(["Memverifikasi Pengembalian dan Pencairan Dana"])
+        UC15(["Memantau Kesehatan dan Arsitektur Layanan"])
     end
 
-    GUEST --> UC1
-    GUEST --> UC2
-    GUEST --> UC3
-    GUEST --> UC4
-    GUEST --> UC5
+    %% Seluruh empat aktor terhubung ke Melakukan Login
+    CUST --- UC01
+    ORG --- UC01
+    STAFF --- UC01
+    ADMIN --- UC01
 
-    ORG --> UC2
-    ORG --> UC6
-    ORG --> UC7
-    ORG --> UC8
+    %% Asosiasi Pelanggan
+    CUST --- UC02
+    CUST --- UC03
+    CUST --- UC04
+    CUST --- UC05
+    CUST --- UC06
 
-    STAFF --> UC2
-    STAFF --> UC9
-    STAFF --> UC10
+    %% Asosiasi Penyelenggara Acara
+    ORG --- UC02
+    ORG --- UC07
+    ORG --- UC08
+    ORG --- UC09
+    ORG --- UC10
 
-    ADMIN --> UC2
-    ADMIN --> UC11
-    ADMIN --> UC12
-    ADMIN --> UC13
+    %% Asosiasi Staf Pemeriksa Tiket
+    STAFF --- UC11
+    STAFF --- UC12
+
+    %% Asosiasi Administrator
+    ADMIN --- UC13
+    ADMIN --- UC14
+    ADMIN --- UC15
+
+    %% Relasi Standar UML «include» dan «extend»
+    UC02 -.->|"«include»"| UC02A
+    UC04 -.->|"«include»"| UC04A
+    UC04B -.->|"«extend»"| UC04
 ```
 
-*Gambar 3.1 Use Case Diagram Platform Ticketing Event FARNOVIX.*
+*Gambar 3.1 Use Case Diagram Sistem Ticketing Event FARNOVIX.*
+
+Keterangan relasi fungsional pada **Gambar 3.1**:
+1. **Autentikasi Terpusat (`Melakukan Login`):** Diakses oleh seluruh empat aktor (mendukung kredensial kata sandi terenkripsi *Argon2id* maupun autentikasi *Google OAuth 2.0* untuk pelanggan), yang selanjutnya menerbitkan token JWT *stateless* sesuai peran pengguna.
+2. **Relasi `«include»`:** Proses *Melakukan Registrasi Akun* secara wajib menyertakan tahapan *Memverifikasi Kode OTP Email*, sedangkan proses *Memesan Tiket Acara* secara wajib menyertakan tahapan *Melakukan Pembayaran Tiket* agar tiket elektronik dapat diterbitkan.
+3. **Relasi `«extend»`:** *Use case* *Menerapkan Kode Voucher* bersifat opsional yang memperluas alur *Memesan Tiket Acara* apabila pelanggan memasukkan kode potongan harga yang valid.
 
 ---
 
@@ -525,105 +550,158 @@ flowchart LR
 
 ---
 
-## 3.5 *Activity Diagram* Alur Bisnis & Pemulihan Kegagalan
+## 3.5 *Activity Diagram* Alur Proses Sistem dan Pemulihan Kegagalan
 
-### 3.5.1 *Activity Diagram* Pemesanan Tiket, *Redis Distributed Lock*, *Midtrans Snap*, & Pemulihan Kegagalan
+Pemodelan *Activity Diagram* disusun mengacu pada standar UML 2.5 dengan membagi aktivitas ke dalam partisi tanggung jawab (*swimlane*), menggunakan frasa kata kerja aktif yang seragam pada setiap *action node*, serta menggunakan notasi *guard condition* (`[kondisi]`) pada setiap percabangan *decision node*.
 
-```mermaid
-flowchart TD
-    START(["Mulai"]) --> A1["Customer: Pilih Event, Kategori Tiket, & Jumlah (Checkout 5-Step)"]
-    A1 --> A2["Customer: Isi Data Pembeli, Peserta, & Opsional Kode Voucher"]
-    A2 --> A3["Kirim POST /api/v1/bookings + Header Idempotency-Key"]
-
-    subgraph SW1["booking-service + Redis Distributed Lock"]
-        A3 --> D1{"Idempotency-Key Sudah Ada?"}
-        D1 -->|"Ya (Permintaan Ganda)"| R1["Kembalikan Order Code Lama (Tanpa Potong Kuota)"]
-        D1 -->|"Tidak"| B1["Redis: SET lock:quota:{id} token NX PX 5000"]
-        B1 --> D2{"Lock Berhasil Diperoleh?"}
-        D2 -->|"Gagal / Timeout"| E1["Tolak: HTTP 429 Lock Busy / Coba Lagi"]
-        D2 -->|"Ya"| B2["Cek Sisa Kuota & Validasi Voucher (DB TX)"]
-        B2 --> D3{"Kuota Tersedia >= Qty?"}
-        D3 -->|"Tidak"| B3["Lepas Redis Lock (Lua Safe-DEL)"] --> E2["Tolak: HTTP 409 Kuota Habis"]
-        D3 -->|"Ya"| B4["reserved += qty, Buat Order PENDING (Hold 10 Menit) + Lepas Redis Lock"]
-    end
-
-    subgraph SW2["payment-service + Midtrans Snap"]
-        B4 --> P1["POST /payments/charge -> Buat Snap Token Midtrans"]
-        P1 --> P2["Buka Popup Midtrans Snap (QRIS / VA / E-Wallet) + Countdown 10 Menit"]
-        P2 --> D4{"Status Pembayaran Dalam 10 Menit?"}
-        D4 -->|"User Batal / Timer Habis"| P3["Ubah Status CANCELLED / EXPIRED & Lepas Kuota (reserved -= qty)"] --> END_FAIL(["Selesai (Kuota Kembali)"])
-        D4 -->|"Settlement / Terbayar"| P4["Terima Webhook Midtrans & Verifikasi Signature SHA-512"]
-        P4 --> D5{"Signature SHA-512 Valid?"}
-        D5 -->|"Tidak"| E3["Tolak: HTTP 403 Forbidden (Webhook Palsu)"]
-        D5 -->|"Ya"| P5["TX ACID: Update PAID + Simpan Event payment.completed ke outbox_events"]
-    end
-
-    subgraph SW3["RabbitMQ + ticket-service + notification-service (Asinkron)"]
-        P5 --> M1["Outbox Relay -> Publish payment.completed ke RabbitMQ (farnovix.events)"]
-        M1 --> D6{"ticket-service Aktif?"}
-        D6 -->|"Sedang Mati (Fault)"| M2["Pesan Tertahan Aman di Durable Queue Hingga Pulih"] --> D6
-        D6 -->|"Aktif"| T1["Terbitkan 1 QR Unik HMAC-SHA256 per Tiket + Publish ticket.issued"]
-        T1 --> N1["notification-service: Kirim Email HTML E-Ticket Portrait + CID QR via Resend"]
-        N1 --> T2["Customer: Lihat, Unduh PNG Portrait, atau Cetak Multi-QR di My Ticket"]
-    end
-
-    R1 --> END_OK(["Selesai"])
-    E1 --> END_OK
-    E2 --> END_OK
-    E3 --> END_OK
-    T2 --> END_OK
-```
-
-*Gambar 3.4 Activity Diagram Pemesanan Tiket, Redis Distributed Lock, Midtrans Snap, & Pemulihan Kegagalan.*
-
-### 3.5.2 *Activity Diagram* Registrasi & Autentikasi Pengguna (Turnstile, Email OTP, & Google OAuth 2.0)
+### 3.5.1 *Activity Diagram* Pemesanan Tiket, Penguncian Kuota Terdistribusi, dan Pemulihan Antrean Pesan
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> M{"Pilih Metode Masuk / Daftar"}
-    M -->|"Google OAuth 2.0"| G1["Redirect ke Google Consent Screen (/auth/google/redirect)"]
-    G1 --> G2["user-service: Tukar Authorization Code -> Profil Google Terverifikasi"]
-    G2 --> G3["Buat / Temukan Akun + Terbitkan JWT Stateless -> Langsung Masuk Dashboard"] --> E(["Selesai"])
+    subgraph SW_CUST["Pelanggan (Customer)"]
+        START(("Mulai")) --> A1["Memilih Acara, Kategori, dan Jumlah Tiket"]
+        A1 --> A2["Mengisi Data Pembeli, Peserta, dan Kode Voucher"]
+        A2 --> A3["Mengirimkan Permintaan Reservasi Tiket"]
+        P_UI["Menyelesaikan Pembayaran pada Antarmuka Pembayaran"]
+        T_VIEW["Mengakses, Mengunduh, atau Mencetak Tiket Elektronik"]
+        END_NODE(("Selesai"))
+    end
 
-    M -->|"Email & Password"| F1["Isi Nama, Email, Password + Selesaikan Cloudflare Turnstile"]
-    F1 --> D1{"Verifikasi Token Turnstile ke Cloudflare Valid?"}
-    D1 -->|"Tidak (Bot)"| F_ERR1["Tolak Permintaan (Anti-Bot Guard)"] --> E
-    D1 -->|"Ya"| D2{"Mode Registrasi atau Login?"}
+    subgraph SW_BOOK["Layanan Pemesanan (Booking Service & Redis)"]
+        A3 --> B1["Memeriksa Kunci Idempotensi Transaksi"]
+        B1 --> D1{"Permintaan Pernah Diproses?"}
+        D1 -->|"[Sudah Ada]"| R_IDEM["Mengembalikan Data Pesanan Sebelumnya"]
+        D1 -->|"[Belum Ada]"| B2["Mengakuisisi Kunci Terdistribusi Kuota Tiket pada Redis"]
+        B2 --> D2{"Kunci Berhasil Diperoleh?"}
+        D2 -->|"[Gagal]"| E_BUSY["Mengembalikan Penolakan Antrean Sibuk"]
+        D2 -->|"[Berhasil]"| B3["Memvalidasi Sisa Kuota Tiket dan Kode Voucher"]
+        B3 --> D3{"Kuota Tiket Mencukupi?"}
+        D3 -->|"[Tidak Mencukupi]"| B4["Melepaskan Kunci Terdistribusi dan Menolak Pesanan"]
+        D3 -->|"[Mencukupi]"| B5["Menahan Kuota Sementara (10 Menit), Menyimpan Pesanan, dan Melepaskan Kunci"]
+    end
 
-    D2 -->|"Login"| L1["Verifikasi Hash Password Argon2id"]
-    L1 --> D3{"Kredensial Valid?"}
-    D3 -->|"Tidak"| F_ERR2["HTTP 401 Kredensial Salah"] --> E
-    D3 -->|"Ya"| L2["Terbitkan JWT Stateless -> Arahkan Sesuai Role (RBAC)"] --> E
+    subgraph SW_PAY["Layanan Pembayaran (Payment Service & Midtrans)"]
+        B5 --> P1["Membuat Transaksi Pembayaran dan Token Pembayaran"]
+        P1 --> P_UI
+        P_UI --> D4{"Status Pembayaran Sebelum Batas Waktu?"}
+        D4 -->|"[Dibatalkan / Kedaluwarsa]"| P_REL["Membatalkan Pesanan dan Mengembalikan Kuota Tiket"]
+        D4 -->|"[Terbayar]"| P2["Menerima Notifikasi Pembayaran dan Memverifikasi Tanda Tangan Digital"]
+        P2 --> D5{"Tanda Tangan Digital Valid?"}
+        D5 -->|"[Tidak Valid]"| E_SIG["Menolak Notifikasi Pembayaran Tidak Sah"]
+        D5 -->|"[Valid]"| P3["Memperbarui Status Lunas dan Mencatat Pesan pada Tabel Outbox"]
+    end
 
-    D2 -->|"Registrasi Baru"| R1["Hash Password Argon2id + Buat 6-Digit OTP (Berlaku 5 Menit)"]
-    R1 --> R2["Kirim Kode OTP ke Email Pengguna via Resend API"]
-    R2 --> R3["Pengguna Input 6-Digit OTP"]
-    R3 --> D4{"OTP Benar & Belum Kedaluwarsa?"}
-    D4 -->|"Tidak"| R4["Tampilkan Pesan Salah / Opsi Kirim Ulang (Cooldown 60d)"] --> R3
-    D4 -->|"Ya"| R5["Aktifkan Akun + Modal Terverifikasi (Auto-Redirect 1,85s) + Terbitkan JWT"] --> E
+    subgraph SW_ASYNC["Layanan Tiket & Notifikasi (RabbitMQ Consumer)"]
+        P3 --> M1["Mempublikasikan Kejadian Pembayaran Selesai ke Antrean Pesan"]
+        M1 --> D6{"Layanan Hilir Aktif?"}
+        D6 -->|"[Tidak Aktif]"| M2["Menahan Pesan pada Antrean Persisten Hingga Layanan Pulih"] --> D6
+        D6 -->|"[Aktif]"| T1["Menerbitkan Tiket Elektronik dan Kode QR Bertanda Tangan Digital"]
+        T1 --> N1["Mengirimkan Surat Elektronik Tiket Elektronik kepada Pelanggan"]
+    end
+
+    R_IDEM --> END_NODE
+    E_BUSY --> END_NODE
+    B4 --> END_NODE
+    P_REL --> END_NODE
+    E_SIG --> END_NODE
+    N1 --> T_VIEW --> END_NODE
 ```
 
-*Gambar 3.5 Activity Diagram Registrasi & Autentikasi Pengguna (Turnstile, Email OTP, & Google OAuth 2.0).*
+*Gambar 3.4 Activity Diagram Pemesanan Tiket, Penguncian Kuota Terdistribusi, dan Pemulihan Antrean Pesan.*
 
-### 3.5.3 *Activity Diagram* Verifikasi & *Check-in* QR Code E-Ticket (Staff)
+### 3.5.2 *Activity Diagram* Registrasi dan Autentikasi Pengguna
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> A1["Staff: Login & Pilih Event yang Ditugaskan di /staff/scanner"]
-    A1 --> A2["Pindai QR E-Ticket via Kamera WebRTC atau Input Kode Manual"]
-    A2 --> A3["Kirim POST /api/v1/tickets/scan + Bearer JWT Staff"]
-    A3 --> G1{"API Gateway: JWT Valid & Role Staff / Organizer?"}
-    G1 -->|"Tidak"| E1["Tolak: HTTP 401 / 403 Unauthorized"] --> END(["Selesai"])
-    G1 -->|"Ya"| T1["ticket-service: Verifikasi Tanda Tangan HMAC-SHA256 & Cocokkan event_id"]
-    T1 --> D1{"Signature HMAC Valid & Event Sesuai?"}
-    D1 -->|"Tidak"| R_INV["Catat Log INVALID -> Tampilkan Peringatan Tiket Palsu / Salah Event"] --> END
-    D1 -->|"Ya"| T2["Eksekusi Atomik: UPDATE tickets SET checked_in=TRUE WHERE checked_in=FALSE"]
-    T2 --> D2{"1 Baris Terupdate?"}
-    D2 -->|"Tidak (0 Baris — Sudah Dipakai)"| R_DUP["Catat scan_logs DUPLICATE -> Tolak Masuk (Tiket Sudah Digunakan)"] --> END
-    D2 -->|"Ya (1 Baris — Sukses)"| R_OK["Catat scan_logs VALID -> Tampilkan Nama Peserta & Izinkan Masuk Gate"] --> END
+    subgraph SW_USR["Pengguna (Aktor Sistem)"]
+        S(("Mulai")) --> U1["Membuka Halaman Autentikasi"]
+        U1 --> D_METH{"Metode Autentikasi?"}
+        U_FORM["Mengisi Formulir Kredensial dan Verifikasi Keamanan"]
+        U_OTP["Memasukkan Kode Verifikasi OTP Enam Digit"]
+        U_DASH["Masuk ke Halaman Utama Sesuai Hak Akses Peran"]
+        E(("Selesai"))
+    end
+
+    subgraph SW_AUTH["Layanan Pengguna (API Gateway & User Service)"]
+        A_OAUTH["Memproses Kode Otorisasi dan Memuat Profil Akun"]
+        A_TURN["Memeriksa Token Verifikasi Anti-Bot"]
+        D_TURN{"Verifikasi Anti-Bot Valid?"}
+        E_BOT["Menolak Permintaan Otomatis"]
+        D_MODE{"Jenis Permintaan?"}
+
+        L1["Memverifikasi Kecocokan Kata Sandi Terenkripsi"]
+        D_CRED{"Kredensial Valid?"}
+        E_CRED["Menampilkan Pesan Kesalahan Kredensial"]
+
+        R1["Mengenkripsi Kata Sandi dan Membuat Kode OTP (Masa Berlaku 5 Menit)"]
+        R2["Memvalidasi Kecocokan dan Masa Berlaku Kode OTP"]
+        D_OTP{"Kode OTP Valid?"}
+        R_ERR["Menampilkan Pesan Kode Tidak Valid atau Opsi Kirim Ulang"]
+        R_ACT["Mengaktifkan Status Verifikasi Akun Pengguna"]
+
+        A_JWT["Menerbitkan Token Akses JWT"]
+    end
+
+    subgraph SW_EXT["Penyedia Eksternal (Google OAuth, Turnstile, & Resend)"]
+        X_GOOG["Mengautentikasi Akun Google Pengguna"]
+        X_CF["Memvalidasi Tantangan Keamanan Cloudflare Turnstile"]
+        X_MAIL["Mengirimkan Surat Elektronik Berisi Kode OTP"]
+    end
+
+    D_METH -->|"[Google OAuth 2.0]"| X_GOOG --> A_OAUTH --> A_JWT
+    D_METH -->|"[Email dan Kata Sandi]"| U_FORM --> A_TURN --> X_CF --> D_TURN
+
+    D_TURN -->|"[Tidak Valid]"| E_BOT --> E
+    D_TURN -->|"[Valid]"| D_MODE
+
+    D_MODE -->|"[Login]"| L1 --> D_CRED
+    D_CRED -->|"[Tidak Valid]"| E_CRED --> E
+    D_CRED -->|"[Valid]"| A_JWT
+
+    D_MODE -->|"[Registrasi]"| R1 --> X_MAIL --> U_OTP --> R2 --> D_OTP
+    D_OTP -->|"[Tidak Valid]"| R_ERR --> U_OTP
+    D_OTP -->|"[Valid]"| R_ACT --> A_JWT
+
+    A_JWT --> U_DASH --> E
 ```
 
-*Gambar 3.6 Activity Diagram Verifikasi & Check-in QR Code E-Ticket (Staff).*
+*Gambar 3.5 Activity Diagram Registrasi dan Autentikasi Pengguna.*
+
+### 3.5.3 *Activity Diagram* Pemindaian dan Validasi Tiket Elektronik
+
+```mermaid
+flowchart TD
+    subgraph SW_STF["Staf Pemeriksa Tiket (Check-in Staff)"]
+        S(("Mulai")) --> ST1["Memilih Acara yang Ditugaskan pada Antarmuka Pemindai"]
+        ST1 --> ST2["Memindai Kode QR Tiket atau Memasukkan Kode Tiket"]
+        ST_RES["Menerima Status Validasi Pemeriksaan Tiket"]
+        END_SCAN(("Selesai"))
+    end
+
+    subgraph SW_GW["Gerbang Layanan (API Gateway)"]
+        ST2 --> G1["Memverifikasi Token Akses JWT dan Hak Akses Peran"]
+        G1 --> D_ROLE{"Token dan Peran Valid?"}
+        D_ROLE -->|"[Tidak Valid]"| G_DENY["Menolak Permintaan Tanpa Otorisasi"]
+    end
+
+    subgraph SW_TKT["Layanan Tiket (Ticket Service & Basis Data)"]
+        D_ROLE -->|"[Valid]"| T1["Memverifikasi Tanda Tangan Kriptografi Kode QR dan Identitas Acara"]
+        T1 --> D_HMAC{"Tanda Tangan dan Acara Sesuai?"}
+        D_HMAC -->|"[Tidak Sesuai]"| R_INV["Mencatat Riwayat Pemindaian Tidak Sah"]
+        D_HMAC -->|"[Sesuai]"| T2["Memperbarui Status Kehadiran Tiket Secara Atomik"]
+        T2 --> D_USED{"Tiket Belum Pernah Digunakan?"}
+        D_USED -->|"[Sudah Digunakan]"| R_DUP["Mencatat Riwayat Pemindaian Duplikat dan Menolak Akses"]
+        D_USED -->|"[Belum Digunakan]"| R_OK["Mencatat Riwayat Kehadiran Valid dan Mengizinkan Akses Masuk"]
+    end
+
+    G_DENY --> ST_RES
+    R_INV --> ST_RES
+    R_DUP --> ST_RES
+    R_OK --> ST_RES
+    ST_RES --> END_SCAN
+```
+
+*Gambar 3.6 Activity Diagram Pemindaian dan Validasi Tiket Elektronik.*
 
 ---
 
