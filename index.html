@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FARNOVIX — Diagram Use Case &amp; Activity Standar UML 2.5</title>
+  <title>FARNOVIX — Pemodelan Arsitektur, Use Case &amp; Activity Diagram</title>
   <style>
     :root {
       --ink: #111827;
@@ -18,10 +18,10 @@
       padding: 28px 32px 60px;
       background: var(--bg);
       color: var(--ink);
-      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Times New Roman", Times, Georgia, serif;
     }
     .topbar {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto 24px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -34,10 +34,10 @@
       gap: 16px;
       box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05);
     }
-    .topbar h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
-    .topbar p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .topbar h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; }
+    .topbar p { margin: 0; font-size: 15px; color: var(--muted); }
     .legend {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto 26px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -45,11 +45,11 @@
       padding: 16px 24px;
       box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
     }
-    .legend-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 12px; }
-    .legend-grid { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; font-size: 12.5px; font-weight: 600; }
+    .legend-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 12px; }
+    .legend-grid { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; font-size: 14px; font-weight: 400; }
     .legend-item { display: inline-flex; align-items: center; gap: 9px; }
     .card {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto 32px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -72,20 +72,20 @@
       display: inline-block;
       background: #111827;
       color: #ffffff;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 6px;
       margin-bottom: 6px;
     }
-    .card-hdr h2 { margin: 0 0 5px; font-size: 17px; font-weight: 800; }
-    .card-hdr p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 920px; }
+    .card-hdr h2 { margin: 0 0 5px; font-size: 19px; font-weight: 700; }
+    .card-hdr p { margin: 0; font-size: 14.5px; color: var(--muted); max-width: 920px; line-height: 1.45; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     button, a.btn {
       appearance: none;
       cursor: pointer;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       padding: 8px 14px;
       border-radius: 8px;
@@ -114,10 +114,10 @@
     .caption {
       text-align: center;
       margin-top: 12px;
-      font-size: 13px;
+      font-size: 14.5px;
       font-style: italic;
-      font-weight: 600;
-      color: #1f2937;
+      font-weight: 400;
+      color: #111827;
     }
     @media print {
       body { background: #fff; padding: 0; }
@@ -130,21 +130,21 @@
 <body>
   <div class="topbar">
     <div>
-      <h1>FARNOVIX — Diagram Use Case &amp; Activity (Standar Resmi UML 2.5)</h1>
-      <p>Seluruh simbol mengikuti bentuk baku akademik UML 2.5 (Stick Figure Actor, System Boundary, Use Case Ellipse, Swimlane Vertikal, Initial Node ●, Action State, Decision Diamond ◇ + Guard [kondisi], dan Final Bullseye ◉).</p>
+      <h1>Pemodelan Arsitektur, Use Case, dan Activity Diagram Sistem FARNOVIX</h1>
+      <p>Representasi arsitektur microservices 5-layer, pemodelan fungsional, dan alur aktivitas sistem berdasarkan spesifikasi UML 2.5.</p>
     </div>
     <div class="actions">
-      <button class="primary" onclick="downloadAllPng()">Unduh Semua PNG (HD 3× Siap Word)</button>
+      <button class="primary" onclick="downloadAllPng()">Unduh Semua Diagram (PNG)</button>
       <button onclick="window.print()">Cetak / Simpan PDF</button>
     </div>
   </div>
 
   <div class="legend">
-    <div class="legend-title">Legenda Simbol Standar UML 2.5</div>
+    <div class="legend-title">Keterangan Notasi Arsitektur &amp; UML 2.5</div>
     <div class="legend-grid">
       <span class="legend-item">
         <svg width="26" height="34" viewBox="0 0 26 34"><circle cx="13" cy="6" r="4.5" fill="#fff" stroke="#111827" stroke-width="1.8"/><line x1="13" y1="10.5" x2="13" y2="22" stroke="#111827" stroke-width="1.8"/><line x1="4" y1="15" x2="22" y2="15" stroke="#111827" stroke-width="1.8"/><line x1="13" y1="22" x2="6" y2="32" stroke="#111827" stroke-width="1.8"/><line x1="13" y1="22" x2="20" y2="32" stroke="#111827" stroke-width="1.8"/></svg>
-        Aktor (Actor)
+        Aktor
       </span>
       <span class="legend-item">
         <svg width="54" height="26" viewBox="0 0 54 26"><ellipse cx="27" cy="13" rx="25" ry="11" fill="#fff" stroke="#111827" stroke-width="1.7"/></svg>
@@ -152,27 +152,35 @@
       </span>
       <span class="legend-item">
         <svg width="36" height="26" viewBox="0 0 36 26"><rect x="2" y="2" width="32" height="22" fill="#fafafa" stroke="#111827" stroke-width="1.8"/></svg>
-        System Boundary / Swimlane
+        Batas Sistem / Swimlane
+      </span>
+      <span class="legend-item">
+        <svg width="30" height="26" viewBox="0 0 30 26"><path d="M3 6 L3 20 A12 4 0 0 0 27 20 L27 6 Z" fill="#fff" stroke="#111827" stroke-width="1.6"/><ellipse cx="15" cy="6" rx="12" ry="4" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/></svg>
+        Basis Data / Store
+      </span>
+      <span class="legend-item">
+        <svg width="36" height="24" viewBox="0 0 36 24"><rect x="2" y="2" width="32" height="20" rx="3" fill="#fff" stroke="#111827" stroke-width="1.6"/><line x1="7" y1="2" x2="7" y2="22" stroke="#111827" stroke-width="1.3"/><line x1="29" y1="2" x2="29" y2="22" stroke="#111827" stroke-width="1.3"/></svg>
+        Message Broker
       </span>
       <span class="legend-item">
         <svg width="46" height="16" viewBox="0 0 46 16"><line x1="2" y1="8" x2="42" y2="8" stroke="#111827" stroke-width="1.6" stroke-dasharray="5 3"/><path d="M35 3 L43 8 L35 13" fill="none" stroke="#111827" stroke-width="1.6"/></svg>
-        «include» / «extend»
+        Relasi «include» / «extend» &amp; Aliran Asinkron
       </span>
       <span class="legend-item">
         <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#111827"/></svg>
-        Initial Node (Mulai)
+        Initial Node
       </span>
       <span class="legend-item">
         <svg width="50" height="24" viewBox="0 0 50 24"><rect x="2" y="2" width="46" height="20" rx="10" fill="#fff" stroke="#111827" stroke-width="1.7"/></svg>
-        Action State (Aktivitas)
+        Action State
       </span>
       <span class="legend-item">
         <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="14,2 26,14 14,26 2,14" fill="#fff" stroke="#111827" stroke-width="1.8"/></svg>
-        Decision / Merge + [Guard]
+        Decision / Merge Node
       </span>
       <span class="legend-item">
         <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="#fff" stroke="#111827" stroke-width="2"/><circle cx="13" cy="13" r="6" fill="#111827"/></svg>
-        Activity Final Node (Selesai)
+        Activity Final Node
       </span>
     </div>
   </div>
@@ -182,10 +190,10 @@
       <div>
         <span class="badge">Gambar 3.1</span>
         <h2>Use Case Diagram Sistem Ticketing Event FARNOVIX</h2>
-        <p>Notasi Standar UML 2.5: Aktor Stick Figure, System Boundary, Use Case Elips (Frasa Kata Kerja Aktif), Asosiasi Terpusat pada &quot;Melakukan Login&quot; untuk seluruh 4 Aktor, serta Relasi Stereotip «include» dan «extend».</p>
+        <p>Pemodelan interaksi fungsional empat aktor (Customer, Event Organizer, Check-in Staff, dan Administrator) yang terhubung pada autentikasi terpusat beserta relasi «include» dan «extend».</p>
       </div>
       <div class="actions">
-        <button class="primary" onclick="downloadPng('fig-3-1', '01-use-case-farnovix.png')">Unduh PNG (HD 3×)</button>
+        <button class="primary" onclick="downloadPng('fig-3-1', '01-use-case-farnovix.png')">Unduh PNG</button>
         <a class="btn" href="./01-use-case-farnovix.svg" download="01-use-case-farnovix.svg">Unduh SVG</a>
       </div>
     </div>
@@ -194,52 +202,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1380" height="960" viewBox="0 0 1380 960" fill="none">
   <title>Gambar 3.1 - Use Case Diagram Sistem Ticketing Event FARNOVIX</title>
   <defs>
-    <!-- Panah terbuka standar UML (Open Arrowhead untuk Control Flow & Dependency) -->
+    <!-- Open Arrowhead Standar UML 2.5 untuk Dependency «include» / «extend» -->
     <marker id="uml-arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 1.5 2 L 10.5 6 L 1.5 10" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <!-- Panah solid tajam untuk Activity Control Flow -->
-    <marker id="act-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 10.5 6 L 1 10.2 Z" fill="#111827"/>
+    <!-- Panah Tajam Bersih untuk Activity Control Flow -->
+    <marker id="act-arrow" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.2 2 L 10.5 6 L 1.2 10 L 3.2 6 Z" fill="#111827"/>
     </marker>
   </defs>
   <rect x="0" y="0" width="1380" height="960" fill="#FFFFFF"/>
   <rect x="280" y="32" width="820" height="896" fill="#FAFAFA" stroke="#111827" stroke-width="2.2"/>
   <line x1="280" y1="76" x2="1100" y2="76" stroke="#111827" stroke-width="1.4"/>
-  <text x="690" y="60" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#111827" text-anchor="middle">Sistem Ticketing Event FARNOVIX</text>
-  <line x1="172" y1="313" x2="572" y2="515" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="689" x2="572" y2="535" stroke="#111827" stroke-width="1.5"/>
-  <line x1="1208" y1="307" x2="808" y2="515" stroke="#111827" stroke-width="1.5"/>
-  <line x1="1208" y1="729" x2="808" y2="535" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="311" x2="322" y2="112" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="311" x2="322" y2="178" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="311" x2="322" y2="244" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="311" x2="322" y2="310" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="311" x2="322" y2="376" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="681" x2="336" y2="388" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="695" x2="316" y2="668" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="695" x2="316" y2="736" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="695" x2="316" y2="804" stroke="#111827" stroke-width="1.5"/>
-  <line x1="172" y1="695" x2="316" y2="872" stroke="#111827" stroke-width="1.5"/>
-  <line x1="1208" y1="301" x2="1056" y2="266" stroke="#111827" stroke-width="1.5"/>
-  <line x1="1208" y1="301" x2="1056" y2="334" stroke="#111827" stroke-width="1.5"/>
-  <line x1="1208" y1="735" x2="1056" y2="668" stroke="#111827" stroke-width="1.5"/>
-  <line x1="1208" y1="735" x2="1056" y2="748" stroke="#111827" stroke-width="1.5"/>
-  <line x1="1208" y1="735" x2="1056" y2="828" stroke="#111827" stroke-width="1.5"/>
+  <text x="690" y="60" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Sistem Ticketing Event FARNOVIX</text>
+  <line class="uml-assoc" x1="166" y1="313" x2="564" y2="519" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="689" x2="564" y2="531" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="1214" y1="303" x2="816" y2="519" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="1214" y1="729" x2="816" y2="531" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="309" x2="322" y2="108" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="309" x2="322" y2="172" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="309" x2="322" y2="236" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="309" x2="322" y2="300" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="309" x2="322" y2="364" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="681" x2="322" y2="368" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="691" x2="316" y2="676" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="691" x2="316" y2="742" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="691" x2="316" y2="808" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="166" y1="691" x2="316" y2="874" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="1214" y1="299" x2="1056" y2="262" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="1214" y1="299" x2="1056" y2="330" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="1214" y1="731" x2="1056" y2="678" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="1214" y1="731" x2="1056" y2="754" stroke="#111827" stroke-width="1.45"/>
+  <line class="uml-assoc" x1="1214" y1="731" x2="1056" y2="830" stroke="#111827" stroke-width="1.45"/>
   <g class="uml-dep">
-    <line x1="588" y1="168" x2="778" y2="118" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-arrow)"/>
-    <rect x="645.4" y="129.5" width="75.2" height="18" rx="4" fill="#FAFAFA"/>
-    <text x="683.0" y="142.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" font-style="italic" fill="#111827" text-anchor="middle">«include»</text>
+    <line x1="566.8" y1="156.8" x2="803.2" y2="123.2" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-arrow)"/>
+    <rect x="647.4" y="127.5" width="75.2" height="18" rx="4" fill="#FAFAFA"/>
+    <text x="685.0" y="140.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.5" font-weight="400" font-style="italic" fill="#111827" text-anchor="middle">«include»</text>
   </g>
   <g class="uml-dep">
-    <line x1="772" y1="178" x2="598" y2="178" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-arrow)"/>
-    <rect x="650.8" y="168.5" width="68.4" height="18" rx="4" fill="#FAFAFA"/>
-    <text x="685.0" y="181.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" font-style="italic" fill="#111827" text-anchor="middle">«extend»</text>
+    <line x1="772" y1="172" x2="598" y2="172" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-arrow)"/>
+    <rect x="650.8" y="162.5" width="68.4" height="18" rx="4" fill="#FAFAFA"/>
+    <text x="685.0" y="175.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.5" font-weight="400" font-style="italic" fill="#111827" text-anchor="middle">«extend»</text>
   </g>
   <g class="uml-dep">
-    <line x1="598" y1="376" x2="651" y2="398" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-arrow)"/>
-    <rect x="586.9" y="377.5" width="75.2" height="18" rx="4" fill="#FAFAFA"/>
-    <text x="624.5" y="390.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" font-style="italic" fill="#111827" text-anchor="middle">«include»</text>
+    <line x1="583.7" y1="374.7" x2="664.2" y2="381.6" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-arrow)"/>
+    <rect x="586.4" y="368.6" width="75.2" height="18" rx="4" fill="#FAFAFA"/>
+    <text x="624.0" y="381.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.5" font-weight="400" font-style="italic" fill="#111827" text-anchor="middle">«include»</text>
   </g>
   <g class="uml-actor">
     <circle cx="130" cy="279" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
@@ -247,7 +255,7 @@
     <line x1="100" y1="308" x2="160" y2="308" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="130" y1="329" x2="106" y2="369" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="130" y1="329" x2="154" y2="369" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-    <text x="130" y="387.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Pelanggan</text><text x="130" y="403.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Customer)</text>
+    <text x="130" y="395.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Customer</text>
   </g>
   <g class="uml-actor">
     <circle cx="130" cy="659" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
@@ -255,7 +263,7 @@
     <line x1="100" y1="688" x2="160" y2="688" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="130" y1="709" x2="106" y2="749" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="130" y1="709" x2="154" y2="749" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-    <text x="130" y="767.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Penyelenggara Acara</text><text x="130" y="783.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Event Organizer)</text>
+    <text x="130" y="775.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Event Organizer</text>
   </g>
   <g class="uml-actor">
     <circle cx="1250" cy="269" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
@@ -263,7 +271,7 @@
     <line x1="1220" y1="298" x2="1280" y2="298" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="1250" y1="319" x2="1226" y2="359" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="1250" y1="319" x2="1274" y2="359" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-    <text x="1250" y="377.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Staf Pemeriksa Tiket</text><text x="1250" y="393.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Check-in Staff)</text>
+    <text x="1250" y="385.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Check-in Staff</text>
   </g>
   <g class="uml-actor">
     <circle cx="1250" cy="699" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
@@ -271,79 +279,79 @@
     <line x1="1220" y1="728" x2="1280" y2="728" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="1250" y1="749" x2="1226" y2="789" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
     <line x1="1250" y1="749" x2="1274" y2="789" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-    <text x="1250" y="815.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Administrator</text>
+    <text x="1250" y="815.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Administrator</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="690" cy="525" rx="126" ry="28" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="690" y="529.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Melakukan Login</text>
+    <ellipse cx="690" cy="525" rx="126" ry="27" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="690" y="529.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Melakukan Login</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="112" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="116.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Menjelajahi Katalog Acara</text>
+    <ellipse cx="460" cy="108" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="112.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Menjelajahi Katalog Acara</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="178" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="182.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Memesan Tiket Acara</text>
+    <ellipse cx="460" cy="172" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="176.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Memesan Tiket Acara</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="244" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="248.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Mengelola Tiket Elektronik</text>
+    <ellipse cx="460" cy="236" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="240.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Mengelola Tiket Elektronik</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="310" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="314.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Mengajukan Pengembalian Dana</text>
+    <ellipse cx="460" cy="300" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="304.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Mengajukan Pengembalian Dana</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="376" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="380.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Melakukan Registrasi Akun</text>
+    <ellipse cx="460" cy="364" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="368.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Melakukan Registrasi Akun</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="910" cy="112" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="910" y="116.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Melakukan Pembayaran Tiket</text>
+    <ellipse cx="910" cy="108" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="112.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Melakukan Pembayaran Tiket</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="910" cy="178" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="910" y="182.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Menerapkan Kode Voucher</text>
+    <ellipse cx="910" cy="172" rx="138" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="176.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Menerapkan Kode Voucher</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="785" cy="398" rx="134" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="785" y="402.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Memverifikasi Kode OTP Email</text>
+    <ellipse cx="785" cy="392" rx="134" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="785" y="396.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Memverifikasi Kode OTP</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="910" cy="266" rx="146" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="910" y="262.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Memindai dan Memvalidasi</text><text x="910" y="277.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Kode QR Tiket</text>
+    <ellipse cx="910" cy="262" rx="146" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="266.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Memindai Kode QR Tiket</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="910" cy="334" rx="146" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="910" y="330.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Memantau Riwayat</text><text x="910" y="345.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Pemeriksaan Tiket</text>
+    <ellipse cx="910" cy="330" rx="146" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="334.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Memantau Riwayat Pemeriksaan</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="668" rx="144" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="664.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Mengelola Data Acara</text><text x="460" y="679.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">dan Kuota Tiket</text>
+    <ellipse cx="460" cy="676" rx="144" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="672.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Mengelola Acara dan</text><text x="460" y="688.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Kuota Tiket</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="736" rx="144" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="732.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Mengelola Voucher dan</text><text x="460" y="747.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Tiket Undangan</text>
+    <ellipse cx="460" cy="742" rx="144" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="738.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Mengelola Voucher dan</text><text x="460" y="754.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Tiket Undangan</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="804" rx="144" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="808.2" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Mengelola Akun Staf Pemeriksa</text>
+    <ellipse cx="460" cy="808" rx="144" ry="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="812.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Mengelola Akun Staf Pemeriksa</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="460" cy="872" rx="144" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="460" y="868.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Memantau Penjualan dan</text><text x="460" y="883.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Pencairan Dana</text>
+    <ellipse cx="460" cy="874" rx="144" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="460" y="870.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Memantau Penjualan dan</text><text x="460" y="886.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Pencairan Dana</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="910" cy="668" rx="146" ry="26" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="910" y="664.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Mengelola Pengguna,</text><text x="910" y="679.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Acara, dan Konten</text>
+    <ellipse cx="910" cy="678" rx="146" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="674.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Mengelola Pengguna</text><text x="910" y="690.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">dan Konten</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="910" cy="748" rx="146" ry="26" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="910" y="744.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Memverifikasi Pengembalian</text><text x="910" y="759.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">dan Pencairan Dana</text>
+    <ellipse cx="910" cy="754" rx="146" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="750.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Memverifikasi Pengembalian</text><text x="910" y="766.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">dan Pencairan Dana</text>
   </g>
   <g class="uml-usecase">
-    <ellipse cx="910" cy="828" rx="146" ry="26" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="910" y="824.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Memantau Kesehatan dan</text><text x="910" y="839.7" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">Arsitektur Layanan</text>
+    <ellipse cx="910" cy="830" rx="146" ry="25" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="834.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111827" text-anchor="middle">Memantau Kesehatan Layanan</text>
   </g>
 </svg>
 
@@ -351,283 +359,466 @@
     <div class="caption">Gambar 3.1 Use Case Diagram Sistem Ticketing Event FARNOVIX.</div>
   </section>
 
+  <section class="card" id="fig-3-2">
+    <div class="card-hdr">
+      <div>
+        <span class="badge">Gambar 3.2</span>
+        <h2>Arsitektur Microservices 5-Layer Platform FARNOVIX</h2>
+        <p>Pemodelan arsitektur layanan berlapis yang memisahkan lapisan klien dan edge, API Gateway, enam layanan domain, basis data terisolasi beserta broker pesan, serta integrasi layanan eksternal.</p>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="downloadPng('fig-3-2', '05-arsitektur-microservices-5-layer.png')">Unduh PNG</button>
+        <a class="btn" href="./05-arsitektur-microservices-5-layer.svg" download="05-arsitektur-microservices-5-layer.svg">Unduh SVG</a>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="934" viewBox="0 0 1480 934" fill="none">
+  <title>Gambar 3.2 - Arsitektur Microservices 5-Layer Platform FARNOVIX</title>
+  <defs>
+    <!-- Open Arrowhead Standar UML 2.5 untuk Dependency «include» / «extend» -->
+    <marker id="uml-arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10.5 6 L 1.5 10" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <!-- Panah Tajam Bersih untuk Activity Control Flow -->
+    <marker id="act-arrow" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.2 2 L 10.5 6 L 1.2 10 L 3.2 6 Z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1480" height="934" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="1432" height="94" rx="8" fill="#FAFAFA" stroke="#111827" stroke-width="1.7"/>
+  <g class="arch-box" data-x="24" data-y="24" data-w="162" data-h="94"><path d="M 186 24 L 32 24 Q 24 24 24 32 L 24 110 Q 24 118 32 118 L 186 118 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/><text x="105" y="52.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#4B5563" text-anchor="middle">LAYER 1</text><text x="105" y="75.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Client &amp; Edge</text><text x="105" y="91.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Layer</text></g>
+  <rect x="24" y="146" width="1432" height="88" rx="8" fill="#FAFAFA" stroke="#111827" stroke-width="1.7"/>
+  <g class="arch-box" data-x="24" data-y="146" data-w="162" data-h="88"><path d="M 186 146 L 32 146 Q 24 146 24 154 L 24 226 Q 24 234 32 234 L 186 234 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/><text x="105" y="171.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#4B5563" text-anchor="middle">LAYER 2</text><text x="105" y="194.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">API Gateway</text><text x="105" y="210.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Layer</text></g>
+  <rect x="24" y="258" width="1432" height="142" rx="8" fill="#FAFAFA" stroke="#111827" stroke-width="1.7"/>
+  <g class="arch-box" data-x="24" data-y="258" data-w="162" data-h="142"><path d="M 186 258 L 32 258 Q 24 258 24 266 L 24 392 Q 24 400 32 400 L 186 400 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/><text x="105" y="302.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#4B5563" text-anchor="middle">LAYER 3</text><text x="105" y="325.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Domain</text><text x="105" y="341.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Microservices</text><text x="105" y="357.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Layer</text></g>
+  <rect x="24" y="424" width="1432" height="308" rx="8" fill="#FAFAFA" stroke="#111827" stroke-width="1.7"/>
+  <g class="arch-box" data-x="24" data-y="424" data-w="162" data-h="308"><path d="M 186 424 L 32 424 Q 24 424 24 432 L 24 724 Q 24 732 32 732 L 186 732 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/><text x="105" y="551.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#4B5563" text-anchor="middle">LAYER 4</text><text x="105" y="574.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Data Persistence</text><text x="105" y="590.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">&amp; Messaging</text><text x="105" y="606.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Layer</text></g>
+  <rect x="24" y="756" width="1432" height="118" rx="8" fill="#FAFAFA" stroke="#111827" stroke-width="1.7"/>
+  <g class="arch-box" data-x="24" data-y="756" data-w="162" data-h="118"><path d="M 186 756 L 32 756 Q 24 756 24 764 L 24 866 Q 24 874 32 874 L 186 874 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/><text x="105" y="788.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#4B5563" text-anchor="middle">LAYER 5</text><text x="105" y="811.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">External</text><text x="105" y="827.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Integration</text><text x="105" y="843.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Layer</text></g>
+  <g class="arch-box" data-x="425" data-y="42" data-w="310" data-h="58"><rect x="425" y="42" width="310" height="58" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 425 68 L 425 50 Q 425 42 433 42 L 727 42 Q 735 42 735 50 L 735 68 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="580" y="59.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Web Client Application</text><text x="580" y="88.1" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Single-Page Application (React)</text></g>
+  <g class="arch-box" data-x="890" data-y="42" data-w="340" data-h="58"><rect x="890" y="42" width="340" height="58" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 890 68 L 890 50 Q 890 42 898 42 L 1222 42 Q 1230 42 1230 50 L 1230 68 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="1060" y="59.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Edge Proxy &amp; Security</text><text x="1060" y="88.1" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Cloudflare TLS/WAF &amp; Nginx Reverse Proxy</text></g>
+  <g class="arch-conn" data-pts="735,71;890,71">
+    <path d="M 735 71 L 890 71" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    <rect x="792.5" y="50.0" width="39.0" height="15.5" rx="3" fill="#FFFFFF"/>
+    <text x="812" y="61.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.4" font-weight="400" fill="#111827" text-anchor="middle">HTTPS</text>
+  </g>
+  <g class="arch-box" data-x="580" data-y="162" data-w="480" data-h="56"><rect x="580" y="162" width="480" height="56" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 580 188 L 580 170 Q 580 162 588 162 L 1052 162 Q 1060 162 1060 170 L 1060 188 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="820" y="179.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">API Gateway</text><text x="820" y="207.1" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Stateless JWT Authentication, Request Routing &amp; Health Check</text></g>
+  <g class="arch-conn" data-pts="1060,100;1060,132;820,132;820,162">
+    <path d="M 1060 100 L 1060.0 127.0 Q 1060 132 1055.0 132.0 L 825.0 132.0 Q 820 132 820.0 137.0 L 820 162" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    <rect x="877.0" y="124.0" width="126.0" height="15.5" rx="3" fill="#FFFFFF"/>
+    <text x="940" y="135.6" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.4" font-weight="400" fill="#111827" text-anchor="middle">HTTP Proxy (/api/v1)</text>
+  </g>
+  <g class="arch-conn" data-pts="820,218;820,280">
+    <path d="M 820 218 L 820 280" fill="none" stroke="#111827" stroke-width="1.5"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="302,280;1338,280">
+    <path d="M 302 280 L 1338 280" fill="none" stroke="#111827" stroke-width="1.5"/>
+    
+  </g>
+  <circle cx="820" cy="280" r="2.6" fill="#111827"/>
+  <circle cx="302" cy="280" r="2.5" fill="#111827"/>
+  <g class="arch-conn" data-pts="302,280;302,306">
+    <path d="M 302 280 L 302 306" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-box" data-x="214" data-y="306" data-w="176" data-h="76"><rect x="214" y="306" width="176" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 214 332 L 214 314 Q 214 306 222 306 L 382 306 Q 390 306 390 314 L 390 332 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="302" y="323.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">User Service</text><text x="302" y="353.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Authentication, OTP</text><text x="302" y="368.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">&amp; Access Control</text></g>
+  <circle cx="509" cy="280" r="2.5" fill="#111827"/>
+  <g class="arch-conn" data-pts="509,280;509,306">
+    <path d="M 509 280 L 509 306" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-box" data-x="421" data-y="306" data-w="176" data-h="76"><rect x="421" y="306" width="176" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 421 332 L 421 314 Q 421 306 429 306 L 589 306 Q 597 306 597 314 L 597 332 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="509" y="323.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Payment Service</text><text x="509" y="353.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Payment Processing</text><text x="509" y="368.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">&amp; Transactional Outbox</text></g>
+  <circle cx="716" cy="280" r="2.5" fill="#111827"/>
+  <g class="arch-conn" data-pts="716,280;716,306">
+    <path d="M 716 280 L 716 306" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-box" data-x="628" data-y="306" data-w="176" data-h="76"><rect x="628" y="306" width="176" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 628 332 L 628 314 Q 628 306 636 306 L 796 306 Q 804 306 804 314 L 804 332 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="716" y="323.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Event Service</text><text x="716" y="353.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Event Catalog &amp;</text><text x="716" y="368.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Content Management</text></g>
+  <circle cx="924" cy="280" r="2.5" fill="#111827"/>
+  <g class="arch-conn" data-pts="924,280;924,306">
+    <path d="M 924 280 L 924 306" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-box" data-x="836" data-y="306" data-w="176" data-h="76"><rect x="836" y="306" width="176" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 836 332 L 836 314 Q 836 306 844 306 L 1004 306 Q 1012 306 1012 314 L 1012 332 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="924" y="323.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Booking Service</text><text x="924" y="353.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Quota Reservation</text><text x="924" y="368.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">&amp; Voucher Validation</text></g>
+  <circle cx="1131" cy="280" r="2.5" fill="#111827"/>
+  <g class="arch-conn" data-pts="1131,280;1131,306">
+    <path d="M 1131 280 L 1131 306" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-box" data-x="1043" data-y="306" data-w="176" data-h="76"><rect x="1043" y="306" width="176" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 1043 332 L 1043 314 Q 1043 306 1051 306 L 1211 306 Q 1219 306 1219 314 L 1219 332 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="1131" y="323.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Ticket Service</text><text x="1131" y="353.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">QR Code Issuance</text><text x="1131" y="368.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">&amp; Ticket Check-in</text></g>
+  <circle cx="1338" cy="280" r="2.5" fill="#111827"/>
+  <g class="arch-conn" data-pts="1338,280;1338,306">
+    <path d="M 1338 280 L 1338 306" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-box" data-x="1250" data-y="306" data-w="176" data-h="76"><rect x="1250" y="306" width="176" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 1250 332 L 1250 314 Q 1250 306 1258 306 L 1418 306 Q 1426 306 1426 314 L 1426 332 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="1338" y="323.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Notification Service</text><text x="1338" y="353.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Email Notification</text><text x="1338" y="368.3" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">&amp; Message Dispatch</text></g>
+  <g class="arch-conn" data-pts="302,382;302,449">
+    <path d="M 302 382 L 302 449" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-db" data-x="224" data-y="449.0" data-w="156" data-h="66">
+    <path d="M 224 458 L 224 506 A 78 9 0 0 0 380 506 L 380 458 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <ellipse cx="302" cy="458" rx="78" ry="9" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/>
+    <text x="302" y="483.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL</text><text x="302" y="498.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">user_db</text>
+  </g>
+  <g class="arch-conn" data-pts="509,382;509,449">
+    <path d="M 509 382 L 509 449" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-db" data-x="431" data-y="449.0" data-w="156" data-h="66">
+    <path d="M 431 458 L 431 506 A 78 9 0 0 0 587 506 L 587 458 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <ellipse cx="509" cy="458" rx="78" ry="9" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/>
+    <text x="509" y="483.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL</text><text x="509" y="498.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">payment_db</text>
+  </g>
+  <g class="arch-conn" data-pts="716,382;716,449">
+    <path d="M 716 382 L 716 449" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-db" data-x="638" data-y="449.0" data-w="156" data-h="66">
+    <path d="M 638 458 L 638 506 A 78 9 0 0 0 794 506 L 794 458 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <ellipse cx="716" cy="458" rx="78" ry="9" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/>
+    <text x="716" y="483.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL</text><text x="716" y="498.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">event_db</text>
+  </g>
+  <g class="arch-conn" data-pts="924,382;924,449">
+    <path d="M 924 382 L 924 449" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-db" data-x="846" data-y="449.0" data-w="156" data-h="66">
+    <path d="M 846 458 L 846 506 A 78 9 0 0 0 1002 506 L 1002 458 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <ellipse cx="924" cy="458" rx="78" ry="9" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/>
+    <text x="924" y="483.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL</text><text x="924" y="498.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">booking_db</text>
+  </g>
+  <g class="arch-conn" data-pts="1131,382;1131,449">
+    <path d="M 1131 382 L 1131 449" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-db" data-x="1053" data-y="449.0" data-w="156" data-h="66">
+    <path d="M 1053 458 L 1053 506 A 78 9 0 0 0 1209 506 L 1209 458 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <ellipse cx="1131" cy="458" rx="78" ry="9" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/>
+    <text x="1131" y="483.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL</text><text x="1131" y="498.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">ticket_db</text>
+  </g>
+  <g class="arch-conn" data-pts="1338,382;1338,449">
+    <path d="M 1338 382 L 1338 449" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-db" data-x="1260" data-y="449.0" data-w="156" data-h="66">
+    <path d="M 1260 458 L 1260 506 A 78 9 0 0 0 1416 506 L 1416 458 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <ellipse cx="1338" cy="458" rx="78" ry="9" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/>
+    <text x="1338" y="483.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL</text><text x="1338" y="498.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">notification_db</text>
+  </g>
+  <g class="arch-db" data-x="638" data-y="598.0" data-w="260" data-h="68">
+    <path d="M 638 607 L 638 657 A 130 9 0 0 0 898 657 L 898 607 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <ellipse cx="768" cy="607" rx="130" ry="9" fill="#F3F4F6" stroke="#111827" stroke-width="1.6"/>
+    <text x="768" y="633.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="700" fill="#111827" text-anchor="middle">Redis In-Memory Store</text><text x="768" y="648.0" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">Distributed Lock &amp; Read Cache</text>
+  </g>
+  <g class="arch-box" data-x="976" data-y="600" data-w="440" data-h="64"><rect x="976" y="600" width="440" height="64" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 976 626 L 976 608 Q 976 600 984 600 L 1408 600 Q 1416 600 1416 608 L 1416 626 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="1196" y="617.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">RabbitMQ Message Broker</text><text x="1196" y="649.1" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Topic Exchange, Outbox Relay &amp; Dead-Letter Queue</text><line x1="984" y1="600" x2="984" y2="664" stroke="#111827" stroke-width="1.3"/><line x1="1408" y1="600" x2="1408" y2="664" stroke="#111827" stroke-width="1.3"/></g>
+  <g class="arch-conn" data-pts="804,366;812,366;812,598">
+    <path d="M 804 366 L 809.3 366.0 Q 812 366 812.0 368.7 L 812 598" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="836,366;828,366;828,598">
+    <path d="M 836 366 L 830.7 366.0 Q 828 366 828.0 368.7 L 828 598" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 3.5" marker-start="url(#act-arrow)" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="1027,600;1027,366;1012,366">
+    <path d="M 1027 600 L 1027.0 371.0 Q 1027 366 1022.0 366.0 L 1012 366" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="1219,366;1227,366;1227,600">
+    <path d="M 1219 366 L 1224.3 366.0 Q 1227 366 1227.0 368.7 L 1227 600" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 3.5" marker-start="url(#act-arrow)" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="1242,600;1242,366;1250,366">
+    <path d="M 1242 600 L 1242.0 368.7 Q 1242 366 1244.7 366.0 L 1250 366" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="628,366;620,366;620,690;1030,690;1030,664">
+    <path d="M 628 366 L 622.7 366.0 Q 620 366 620.0 368.7 L 620.0 685.0 Q 620 690 625.0 690.0 L 1025.0 690.0 Q 1030 690 1030.0 685.0 L 1030 664" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="597,366;605,366;605,710;1070,710;1070,664">
+    <path d="M 597 366 L 602.3 366.0 Q 605 366 605.0 368.7 L 605.0 705.0 Q 605 710 610.0 710.0 L 1065.0 710.0 Q 1070 710 1070.0 705.0 L 1070 664" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5 3.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-box" data-x="210" data-y="795" data-w="320" data-h="58"><rect x="210" y="795" width="320" height="58" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 210 821 L 210 803 Q 210 795 218 795 L 522 795 Q 530 795 530 803 L 530 821 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="370" y="812.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Google OAuth 2.0 &amp; Cloudflare Turnstile</text><text x="370" y="841.1" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Identity Provider &amp; Bot Verification</text></g>
+  <g class="arch-box" data-x="670" data-y="795" data-w="300" data-h="58"><rect x="670" y="795" width="300" height="58" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 670 821 L 670 803 Q 670 795 678 795 L 962 795 Q 970 795 970 803 L 970 821 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="820" y="812.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Midtrans Payment Gateway</text><text x="820" y="841.1" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Payment Checkout &amp; Webhook Notification</text></g>
+  <g class="arch-box" data-x="1120" data-y="795" data-w="290" data-h="58"><rect x="1120" y="795" width="290" height="58" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/><path d="M 1120 821 L 1120 803 Q 1120 795 1128 795 L 1402 795 Q 1410 795 1410 803 L 1410 821 Z" fill="#F3F4F6" stroke="#111827" stroke-width="1.5"/><text x="1265" y="812.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.6" font-weight="700" fill="#111827" text-anchor="middle">Resend Email Service</text><text x="1265" y="841.1" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.6" font-weight="400" fill="#1F2937" text-anchor="middle">Transactional Email Delivery API</text></g>
+  <g class="arch-conn" data-pts="214,344;198,344;198,824;210,824">
+    <path d="M 214 344 L 203.0 344.0 Q 198 344 198.0 349.0 L 198.0 820.0 Q 198 824 202.0 824.0 L 210 824" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="421,366;406,366;406,775;820,775;820,795">
+    <path d="M 421 366 L 411.0 366.0 Q 406 366 406.0 371.0 L 406.0 770.0 Q 406 775 411.0 775.0 L 815.0 775.0 Q 820 775 820.0 780.0 L 820 795" fill="none" stroke="#111827" stroke-width="1.5" marker-start="url(#act-arrow)" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="arch-conn" data-pts="1426,344;1442,344;1442,824;1410,824">
+    <path d="M 1426 344 L 1437.0 344.0 Q 1442 344 1442.0 349.0 L 1442.0 819.0 Q 1442 824 1437.0 824.0 L 1410 824" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g transform="translate(238, 898)">
+    <line x1="0" y1="8" x2="36" y2="8" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <text x="46" y="12" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="400" fill="#111827">Komunikasi Sinkron (HTTPS / REST / SQL)</text>
+    <line x1="316" y1="8" x2="352" y2="8" stroke="#111827" stroke-width="1.6" stroke-dasharray="5 3.5" marker-end="url(#act-arrow)"/>
+    <text x="362" y="12" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="400" fill="#111827">Komunikasi Asinkron / In-Memory (AMQP / Redis)</text>
+    <ellipse cx="684" cy="4" rx="11" ry="3.5" fill="#F3F4F6" stroke="#111827" stroke-width="1.3"/>
+    <path d="M 673 4 L 673 13 A 11 3.5 0 0 0 695 13 L 695 4" fill="none" stroke="#111827" stroke-width="1.3"/>
+    <text x="704" y="12" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="400" fill="#111827">Basis Data / Store</text>
+    <rect x="844" y="1" width="26" height="15" rx="2.5" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
+    <line x1="848" y1="1" x2="848" y2="16" stroke="#111827" stroke-width="1.1"/>
+    <line x1="866" y1="1" x2="866" y2="16" stroke="#111827" stroke-width="1.1"/>
+    <text x="878" y="12" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.2" font-weight="400" fill="#111827">Message Broker</text>
+  </g>
+</svg>
+
+    </div>
+    <div class="caption">Gambar 3.2 Arsitektur Microservices 5-Layer Platform FARNOVIX.</div>
+  </section>
+
   <section class="card" id="fig-3-4">
     <div class="card-hdr">
       <div>
         <span class="badge">Gambar 3.4</span>
-        <h2>Activity Diagram Pemesanan Tiket, Penguncian Kuota Terdistribusi, dan Pemulihan Antrean Pesan</h2>
-        <p>Notasi Standar UML 2.5: 4 Swimlane Vertikal, Initial Node (●), Action State Kapsul, Decision Diamond (◇) dengan Guard Condition [kondisi], Orthogonal Control Flow, dan Activity Final Node Bullseye (◉).</p>
+        <h2>Activity Diagram Pemesanan dan Pembayaran Tiket</h2>
+        <p>Pemodelan alur reservasi kuota tiket melalui penguncian terdistribusi Redis, verifikasi pembayaran, dan penerbitan tiket elektronik secara asinkron.</p>
       </div>
       <div class="actions">
-        <button class="primary" onclick="downloadPng('fig-3-4', '02-activity-pemesanan-tiket.png')">Unduh PNG (HD 3×)</button>
+        <button class="primary" onclick="downloadPng('fig-3-4', '02-activity-pemesanan-tiket.png')">Unduh PNG</button>
         <a class="btn" href="./02-activity-pemesanan-tiket.svg" download="02-activity-pemesanan-tiket.svg">Unduh SVG</a>
       </div>
     </div>
     <div class="canvas-wrap">
       
-<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1090" viewBox="0 0 1380 1090" fill="none">
-  <title>Gambar 3.4 - Activity Diagram Pemesanan Tiket, Penguncian Kuota Terdistribusi, dan Pemulihan Antrean Pesan</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1310" viewBox="0 0 1400 1310" fill="none">
+  <title>Gambar 3.4 - Activity Diagram Pemesanan dan Pembayaran Tiket</title>
   <defs>
-    <!-- Panah terbuka standar UML (Open Arrowhead untuk Control Flow & Dependency) -->
+    <!-- Open Arrowhead Standar UML 2.5 untuk Dependency «include» / «extend» -->
     <marker id="uml-arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 1.5 2 L 10.5 6 L 1.5 10" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <!-- Panah solid tajam untuk Activity Control Flow -->
-    <marker id="act-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 10.5 6 L 1 10.2 Z" fill="#111827"/>
+    <!-- Panah Tajam Bersih untuk Activity Control Flow -->
+    <marker id="act-arrow" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.2 2 L 10.5 6 L 1.2 10 L 3.2 6 Z" fill="#111827"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1380" height="1090" fill="#FFFFFF"/>
-  <g class="uml-swimlanes"><rect x="24" y="20" width="1332" height="1050" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><rect x="24" y="20" width="1332" height="54" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/><text x="179" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Pelanggan</text><text x="179" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Customer)</text><line x1="334" y1="20" x2="334" y2="1070" stroke="#111827" stroke-width="1.6"/><text x="514" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Layanan Pemesanan</text><text x="514" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Booking Service &amp; Redis)</text><line x1="694" y1="20" x2="694" y2="1070" stroke="#111827" stroke-width="1.6"/><text x="869" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Layanan Pembayaran</text><text x="869" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Payment Service &amp; Midtrans)</text><line x1="1044" y1="20" x2="1044" y2="1070" stroke="#111827" stroke-width="1.6"/><text x="1200" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Layanan Tiket &amp; Notifikasi</text><text x="1200" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(RabbitMQ Consumer)</text></g>
-  <circle cx="179" cy="106" r="12" fill="#111827"/>
+  <rect x="0" y="0" width="1400" height="1310" fill="#FFFFFF"/>
+  <g class="uml-swimlanes"><rect x="24" y="20" width="1352" height="1270" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><rect x="24" y="20" width="1352" height="56" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/><text x="190" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Customer</text><line class="lane-sep" x1="356" y1="20" x2="356" y2="1290" stroke="#111827" stroke-width="1.6"/><text x="534" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Booking Service</text><line class="lane-sep" x1="712" y1="20" x2="712" y2="1290" stroke="#111827" stroke-width="1.6"/><text x="886" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Payment Service</text><line class="lane-sep" x1="1060" y1="20" x2="1060" y2="1290" stroke="#111827" stroke-width="1.6"/><text x="1218" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Ticket &amp; Notification Service</text></g>
+  <circle class="uml-initial" cx="204" cy="106" r="12" fill="#111827"/>
   <g class="uml-action">
-    <rect x="54.0" y="144.0" width="250" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="179" y="164.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memilih Acara, Kategori,</text><text x="179" y="179.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">dan Jumlah Tiket</text>
+    <rect x="81.0" y="141.0" width="246" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="204" y="160.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memilih Acara, Kategori,</text><text x="204" y="176.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Jumlah Tiket</text>
   </g>
   <g class="uml-action">
-    <rect x="54.0" y="222.0" width="250" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="179" y="242.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengisi Data Pembeli,</text><text x="179" y="257.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Peserta, dan Kode Voucher</text>
+    <rect x="81.0" y="213.0" width="246" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="204" y="232.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengisi Data Pembeli</text><text x="204" y="248.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Peserta</text>
   </g>
   <g class="uml-action">
-    <rect x="54.0" y="301.0" width="250" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="179" y="320.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengirimkan Permintaan</text><text x="179" y="335.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Reservasi Tiket</text>
+    <rect x="81.0" y="285.0" width="246" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="204" y="304.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengirim Permintaan</text><text x="204" y="320.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Reservasi Tiket</text>
   </g>
   <g class="uml-action">
-    <rect x="54.0" y="591.0" width="250" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="179" y="612.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menyelesaikan Pembayaran pada</text><text x="179" y="627.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Antarmuka Pembayaran</text>
+    <rect x="388.0" y="284.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="534" y="304.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memeriksa Idempotensi dan</text><text x="534" y="320.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengunci Kuota pada Redis</text>
+  </g>
+  <g class="uml-diamond" data-cx="534" data-cy="386" data-r="18">
+    <polygon points="534,368 552,386 534,404 516,386" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
   </g>
   <g class="uml-action">
-    <rect x="54.0" y="931.0" width="250" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="179" y="952.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengakses, Mengunduh, atau</text><text x="179" y="967.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mencetak Tiket Elektronik</text>
+    <rect x="81.0" y="363.0" width="246" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="204" y="382.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menerima Status Pesanan</text><text x="204" y="398.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">atau Penolakan Antrean</text>
+  </g>
+  <g class="uml-action">
+    <rect x="388.0" y="438.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="534" y="458.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memeriksa Sisa Kuota Tiket</text><text x="534" y="474.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Kode Voucher</text>
+  </g>
+  <g class="uml-diamond" data-cx="534" data-cy="538" data-r="18">
+    <polygon points="534,520 552,538 534,556 516,538" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="81.0" y="515.0" width="246" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="204" y="534.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menerima Informasi</text><text x="204" y="550.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Kuota Tiket Habis</text>
+  </g>
+  <g class="uml-action">
+    <rect x="386.0" y="591.0" width="296" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="534" y="612.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menyimpan Reservasi Sementara</text><text x="534" y="628.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Melepas Kunci</text>
+  </g>
+  <g class="uml-action">
+    <rect x="743.0" y="591.0" width="286" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="886" y="612.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Membuat Transaksi</text><text x="886" y="628.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Pembayaran</text>
+  </g>
+  <g class="uml-action">
+    <rect x="81.0" y="672.0" width="246" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="204" y="692.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menyelesaikan Pembayaran</text><text x="204" y="708.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Tiket</text>
+  </g>
+  <g class="uml-diamond" data-cx="886" data-cy="780" data-r="18">
+    <polygon points="886,762 904,780 886,798 868,780" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="388.0" y="756.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="534" y="776.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Membatalkan Pesanan dan</text><text x="534" y="792.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengembalikan Kuota Tiket</text>
+  </g>
+  <g class="uml-action">
+    <rect x="740.0" y="834.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="886" y="854.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memverifikasi Tanda Tangan</text><text x="886" y="870.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Notifikasi Pembayaran</text>
+  </g>
+  <g class="uml-diamond" data-cx="886" data-cy="932" data-r="18">
+    <polygon points="886,914 904,932 886,950 868,932" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="740.0" y="983.0" width="292" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="886" y="1004.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memperbarui Status Lunas dan</text><text x="886" y="1020.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mencatat Pesan Outbox</text>
+  </g>
+  <g class="uml-action">
+    <rect x="1085.0" y="983.0" width="266" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1218" y="1004.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mempublikasikan Pesan</text><text x="1218" y="1020.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Pembayaran Selesai</text>
+  </g>
+  <g class="uml-action">
+    <rect x="1085.0" y="1061.0" width="266" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1218" y="1082.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menerbitkan E-Ticket</text><text x="1218" y="1098.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan QR Code</text>
+  </g>
+  <g class="uml-action">
+    <rect x="1085.0" y="1139.0" width="266" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1218" y="1160.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengirim E-Ticket</text><text x="1218" y="1176.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">melalui Email</text>
+  </g>
+  <g class="uml-action">
+    <rect x="81.0" y="1139.0" width="246" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="204" y="1160.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengakses atau Mengunduh</text><text x="204" y="1176.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">E-Ticket</text>
+  </g>
+  <g class="uml-diamond" data-cx="204" data-cy="1226" data-r="15">
+    <polygon points="204,1211 219,1226 204,1241 189,1226" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
   </g>
   <g class="uml-final">
-    <circle cx="179" cy="1030" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <circle cx="179" cy="1030" r="8" fill="#111827"/>
+    <circle cx="204" cy="1268" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <circle cx="204" cy="1268" r="8" fill="#111827"/>
   </g>
-  <g class="uml-action">
-    <rect x="371.0" y="145.0" width="286" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="514" y="172.1" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memeriksa Kunci Idempotensi Transaksi</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="514,220 534,240 514,260 494,240" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="204,118;204,141">
+    <path d="M 204 118 L 204 141" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="367.0" y="292.0" width="294" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="514" y="312.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengakuisisi Kunci Terdistribusi</text><text x="514" y="327.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Kuota Tiket pada Redis</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="514,372 534,392 514,412 494,392" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="204,187;204,213">
+    <path d="M 204 187 L 204 213" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="367.0" y="444.0" width="294" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="514" y="464.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memvalidasi Sisa Kuota Tiket</text><text x="514" y="479.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">dan Kode Voucher</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="514,524 534,544 514,564 494,544" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="204,259;204,285">
+    <path d="M 204 259 L 204 285" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="362.0" y="601.0" width="304" height="54" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="514" y="624.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menahan Kuota Sementara (10 Menit),</text><text x="514" y="639.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menyimpan Pesanan, &amp; Melepaskan Kunci</text>
-  </g>
-  <g class="uml-action">
-    <rect x="367.0" y="721.0" width="294" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="514" y="740.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Melepaskan Kunci Terdistribusi</text><text x="514" y="755.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">dan Menolak Pesanan</text>
-  </g>
-  <g class="uml-final">
-    <circle cx="514" cy="816" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <circle cx="514" cy="816" r="8" fill="#111827"/>
-  </g>
-  <g class="uml-action">
-    <rect x="726.0" y="515.0" width="286" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="869" y="536.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Membuat Transaksi Pembayaran</text><text x="869" y="551.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">dan Token Pembayaran</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="869,596 889,616 869,636 849,616" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="327,308;388,308">
+    <path d="M 327 308 L 388 308" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="726.0" y="675.0" width="286" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="869" y="696.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Membatalkan Pesanan dan</text><text x="869" y="711.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengembalikan Kuota Tiket</text>
-  </g>
-  <g class="uml-final">
-    <circle cx="869" cy="772" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <circle cx="869" cy="772" r="8" fill="#111827"/>
-  </g>
-  <g class="uml-action">
-    <rect x="722.0" y="809.0" width="294" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="869" y="830.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menerima Notifikasi Pembayaran &amp;</text><text x="869" y="845.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memverifikasi Tanda Tangan Digital</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="869,888 889,908 869,928 849,908" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="534,332;534,368">
+    <path d="M 534 332 L 534 368" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="722.0" y="959.0" width="294" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="869" y="980.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memperbarui Status Lunas &amp; Mencatat</text><text x="869" y="995.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Pesan pada Tabel Outbox</text>
+  <g class="uml-flow" data-pts="516,386;327,386">
+    <path d="M 516 386 L 327 386" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="362.0" y="366.5" width="120.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="422.0" y="378.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Duplikat / Sibuk]</text>
   </g>
-  <g class="uml-action">
-    <rect x="1067.0" y="602.0" width="266" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1200" y="624.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mempublikasikan Kejadian</text><text x="1200" y="639.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Pembayaran Selesai ke Antrean</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="1200,696 1220,716 1200,736 1180,716" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="81,386;52,386">
+    <path d="M 81 386 L 52 386" fill="none" stroke="#111827" stroke-width="1.6"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="1067.0" y="770.0" width="266" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1200" y="792.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menahan Pesan pada Antrean</text><text x="1200" y="807.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Persisten Hingga Layanan Pulih</text>
+  <g class="uml-flow" data-pts="534,404;534,438">
+    <path d="M 534 404 L 534 438" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="537.0" y="412.5" width="114.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="594.0" y="424.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Kunci Diperoleh]</text>
   </g>
-  <g class="uml-action">
-    <rect x="1066.0" y="860.0" width="268" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1200" y="882.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menerbitkan Tiket Elektronik &amp;</text><text x="1200" y="897.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Kode QR Bertanda Tangan Digital</text>
-  </g>
-  <g class="uml-action">
-    <rect x="1066.0" y="942.0" width="268" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1200" y="964.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengirimkan Surat Elektronik</text><text x="1200" y="979.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Tiket Elektronik ke Pelanggan</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 179 118 L 179 144" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="534,486;534,520">
+    <path d="M 534 486 L 534 520" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 179 192 L 179 222" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="516,538;327,538">
+    <path d="M 516 538 L 327 538" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="365.0" y="518.5" width="114.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="422.0" y="530.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Tidak Mencukupi]</text>
+  </g>
+  <g class="uml-flow" data-pts="81,538;52,538">
+    <path d="M 81 538 L 52 538" fill="none" stroke="#111827" stroke-width="1.6"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 179 270 L 179 301" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <circle cx="52" cy="538" r="2.6" fill="#111827"/>
+  <g class="uml-flow" data-pts="534,556;534,591">
+    <path d="M 534 556 L 534 591" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="543.0" y="564.5" width="78.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="582.0" y="576.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Mencukupi]</text>
+  </g>
+  <g class="uml-flow" data-pts="682,616;743,616">
+    <path d="M 682 616 L 743 616" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 304 324 L 346 324 L 346 168 L 371 168" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="886,641;886,696;327,696">
+    <path d="M 886 641 L 886.0 690.0 Q 886 696 880.0 696.0 L 327 696" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 514 191 L 514 220" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="204,720;204,742;886,742;886,762">
+    <path d="M 204 720 L 204.0 736.0 Q 204 742 210.0 742.0 L 880.0 742.0 Q 886 742 886.0 748.0 L 886 762" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 534 240 L 678 240 L 678 816 L 528 816" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="547.6" y="221.0" width="112.8" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="604.0" y="233.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Sudah Diproses]</text>
+  <g class="uml-flow" data-pts="868,780;680,780">
+    <path d="M 868 780 L 680 780" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="723.0" y="760.5" width="138.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="792.0" y="772.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Batal / Kedaluwarsa]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 514 260 L 514 292" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="521.4" y="267.0" width="81.3" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="562.0" y="279.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Belum Ada]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 514 340 L 514 372" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="388,780;52,780">
+    <path d="M 388 780 L 52 780" fill="none" stroke="#111827" stroke-width="1.6"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 494 392 L 352 392 L 352 744 L 367 744" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="368.1" y="373.0" width="93.9" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="415.0" y="385.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Gagal Kunci]</text>
+  <circle cx="52" cy="780" r="2.6" fill="#111827"/>
+  <g class="uml-flow" data-pts="886,798;886,834">
+    <path d="M 886 798 L 886 834" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="892.0" y="807.5" width="72.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="928.0" y="819.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Terbayar]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 514 412 L 514 444" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="518.5" y="419.0" width="75.0" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="556.0" y="431.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Berhasil]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 514 492 L 514 524" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="886,882;886,914">
+    <path d="M 886 882 L 886 914" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 534 544 L 664 544 L 664 744 L 661 744" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="557.0" y="525.0" width="93.9" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="604.0" y="537.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Kuota Habis]</text>
+  <g class="uml-flow" data-pts="868,932;52,932">
+    <path d="M 868 932 L 52 932" fill="none" stroke="#111827" stroke-width="1.6"/>
+    <rect x="769.0" y="912.5" width="90.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="814.0" y="924.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 514 564 L 514 601" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="521.4" y="573.0" width="81.3" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="562.0" y="585.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Mencukupi]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 514 767 L 514 802" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <circle cx="52" cy="932" r="2.6" fill="#111827"/>
+  <g class="uml-flow" data-pts="52,386;52,1226;189,1226">
+    <path d="M 52 386 L 52.0 1220.0 Q 52 1226 58.0 1226.0 L 189 1226" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 666 628 L 708 628 L 708 540 L 726 540" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="886,950;886,983">
+    <path d="M 886 950 L 886 983" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="891.0" y="957.5" width="54.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="918.0" y="969.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Valid]</text>
+  </g>
+  <g class="uml-flow" data-pts="1032,1008;1085,1008">
+    <path d="M 1032 1008 L 1085 1008" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 726 554 L 716 554 L 716 676 L 179 676 L 179 641" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1218,1033;1218,1061">
+    <path d="M 1218 1033 L 1218 1061" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 304 616 L 322 616 L 322 690 L 724 690 L 724 616 L 849 616" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1218,1111;1218,1139">
+    <path d="M 1218 1111 L 1218 1139" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 869 636 L 869 675" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="864.9" y="646.0" width="144.3" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="937.0" y="658.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Batal / Kedaluwarsa]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 869 725 L 869 758" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1085,1164;327,1164">
+    <path d="M 1085 1164 L 327 1164" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 889 616 L 1026 616 L 1026 834 L 1016 834" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="918.5" y="597.0" width="75.0" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="956.0" y="609.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Terbayar]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 869 859 L 869 888" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="204,1189;204,1211">
+    <path d="M 204 1189 L 204 1211" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 849 908 L 712 908 L 712 772 L 855 772" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="735.4" y="889.0" width="81.3" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="776.0" y="901.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Tidak Sah]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 869 928 L 869 959" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="875.0" y="935.0" width="56.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="903.0" y="947.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Valid]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 1016 984 L 1052 984 L 1052 628 L 1067 628" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 1200 654 L 1200 696" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 1200 736 L 1200 770" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="1205.1" y="744.0" width="49.8" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="1230.0" y="756.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Mati]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 1333 796 L 1346 796 L 1346 716 L 1220 716" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 1180 716 L 1060 716 L 1060 886 L 1066 886" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="1088.0" y="697.0" width="56.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="1116.0" y="709.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Aktif]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 1200 912 L 1200 942" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 1200 994 L 1200 1046 L 320 1046 L 320 956 L 304 956" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 179 981 L 179 1016" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="204,1241;204,1254">
+    <path d="M 204 1241 L 204 1254" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
 </svg>
 
     </div>
-    <div class="caption">Gambar 3.4 Activity Diagram Pemesanan Tiket, Penguncian Kuota Terdistribusi, dan Pemulihan Antrean Pesan.</div>
+    <div class="caption">Gambar 3.4 Activity Diagram Pemesanan dan Pembayaran Tiket.</div>
   </section>
 
   <section class="card" id="fig-3-5">
@@ -635,222 +826,248 @@
       <div>
         <span class="badge">Gambar 3.5</span>
         <h2>Activity Diagram Registrasi dan Autentikasi Pengguna</h2>
-        <p>Notasi Standar UML 2.5: 3 Swimlane Vertikal (Pengguna, Layanan Pengguna, dan Penyedia Eksternal) mencakup jalur Google OAuth 2.0, Cloudflare Turnstile, Login Argon2id, dan Verifikasi OTP Email 6 Digit.</p>
+        <p>Pemodelan alur autentikasi pengguna melalui Google OAuth, kredensial kata sandi, verifikasi keamanan anti-bot, serta verifikasi kode OTP email.</p>
       </div>
       <div class="actions">
-        <button class="primary" onclick="downloadPng('fig-3-5', '03-activity-registrasi-autentikasi.png')">Unduh PNG (HD 3×)</button>
+        <button class="primary" onclick="downloadPng('fig-3-5', '03-activity-registrasi-autentikasi.png')">Unduh PNG</button>
         <a class="btn" href="./03-activity-registrasi-autentikasi.svg" download="03-activity-registrasi-autentikasi.svg">Unduh SVG</a>
       </div>
     </div>
     <div class="canvas-wrap">
       
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="980" viewBox="0 0 1320 980" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1230" viewBox="0 0 1380 1230" fill="none">
   <title>Gambar 3.5 - Activity Diagram Registrasi dan Autentikasi Pengguna</title>
   <defs>
-    <!-- Panah terbuka standar UML (Open Arrowhead untuk Control Flow & Dependency) -->
+    <!-- Open Arrowhead Standar UML 2.5 untuk Dependency «include» / «extend» -->
     <marker id="uml-arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 1.5 2 L 10.5 6 L 1.5 10" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <!-- Panah solid tajam untuk Activity Control Flow -->
-    <marker id="act-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 10.5 6 L 1 10.2 Z" fill="#111827"/>
+    <!-- Panah Tajam Bersih untuk Activity Control Flow -->
+    <marker id="act-arrow" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.2 2 L 10.5 6 L 1.2 10 L 3.2 6 Z" fill="#111827"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1320" height="980" fill="#FFFFFF"/>
-  <g class="uml-swimlanes"><rect x="24" y="20" width="1272" height="940" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><rect x="24" y="20" width="1272" height="54" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/><text x="219" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Pengguna</text><text x="219" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Aktor Sistem)</text><line x1="414" y1="20" x2="414" y2="960" stroke="#111827" stroke-width="1.6"/><text x="664" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Layanan Pengguna</text><text x="664" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(API Gateway &amp; User Service)</text><line x1="914" y1="20" x2="914" y2="960" stroke="#111827" stroke-width="1.6"/><text x="1105" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Penyedia Eksternal</text><text x="1105" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Google OAuth, Turnstile, &amp; Resend)</text></g>
-  <circle cx="219" cy="108" r="12" fill="#111827"/>
+  <rect x="0" y="0" width="1380" height="1230" fill="#FFFFFF"/>
+  <g class="uml-swimlanes"><rect x="24" y="20" width="1332" height="1190" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><rect x="24" y="20" width="1332" height="56" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/><text x="237" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">User</text><line class="lane-sep" x1="450" y1="20" x2="450" y2="1210" stroke="#111827" stroke-width="1.6"/><text x="695" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">User Service</text><line class="lane-sep" x1="940" y1="20" x2="940" y2="1210" stroke="#111827" stroke-width="1.6"/><text x="1148" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">External Service</text></g>
+  <circle class="uml-initial" cx="264" cy="106" r="12" fill="#111827"/>
   <g class="uml-action">
-    <rect x="84.0" y="147.0" width="270" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="219" y="174.1" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Membuka Halaman Autentikasi</text>
+    <rect x="136.0" y="141.0" width="256" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="264" y="168.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Membuka Halaman Autentikasi</text>
   </g>
-  <g class="uml-diamond">
-    <polygon points="219,222 239,242 219,262 199,242" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
-    
-  </g>
-  <g class="uml-action">
-    <rect x="74.0" y="311.0" width="290" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="219" y="332.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengisi Formulir Kredensial dan</text><text x="219" y="347.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menyelesaikan Verifikasi Keamanan</text>
+  <g class="uml-diamond" data-cx="264" data-cy="236" data-r="18">
+    <polygon points="264,218 282,236 264,254 246,236" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
   </g>
   <g class="uml-action">
-    <rect x="79.0" y="625.0" width="280" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="219" y="646.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memasukkan Kode Verifikasi</text><text x="219" y="661.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">OTP Enam Digit</text>
+    <rect x="994.0" y="212.0" width="264" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1126" y="232.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengautentikasi Akun</text><text x="1126" y="248.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Google Pengguna</text>
   </g>
   <g class="uml-action">
-    <rect x="74.0" y="821.0" width="290" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="219" y="842.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Masuk ke Halaman Utama Sesuai</text><text x="219" y="857.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Hak Akses Peran Pengguna</text>
+    <rect x="136.0" y="290.0" width="256" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="264" y="310.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengisi Formulir Kredensial</text><text x="264" y="326.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Verifikasi Keamanan</text>
+  </g>
+  <g class="uml-action">
+    <rect x="538.0" y="290.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="684" y="310.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memeriksa Token</text><text x="684" y="326.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Verifikasi Keamanan</text>
+  </g>
+  <g class="uml-action">
+    <rect x="994.0" y="290.0" width="264" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1126" y="310.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memvalidasi Tantangan</text><text x="1126" y="326.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Keamanan Anti-Bot</text>
+  </g>
+  <g class="uml-diamond" data-cx="684" data-cy="392" data-r="18">
+    <polygon points="684,374 702,392 684,410 666,392" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="136.0" y="369.0" width="256" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="264" y="388.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menerima Penolakan</text><text x="264" y="404.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Verifikasi Keamanan</text>
+  </g>
+  <g class="uml-diamond" data-cx="684" data-cy="464" data-r="18">
+    <polygon points="684,446 702,464 684,482 666,464" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="538.0" y="516.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="684" y="536.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memverifikasi Kecocokan</text><text x="684" y="552.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Kata Sandi</text>
+  </g>
+  <g class="uml-diamond" data-cx="684" data-cy="614" data-r="18">
+    <polygon points="684,596 702,614 684,632 666,614" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="136.0" y="591.0" width="256" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="264" y="610.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menampilkan Pesan</text><text x="264" y="626.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Kesalahan Kredensial</text>
+  </g>
+  <g class="uml-action">
+    <rect x="538.0" y="682.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="684" y="702.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menyimpan Data Pendaftaran</text><text x="684" y="718.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Membuat Kode OTP</text>
+  </g>
+  <g class="uml-action">
+    <rect x="994.0" y="682.0" width="264" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1126" y="702.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengirim Kode OTP</text><text x="1126" y="718.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">melalui Email</text>
+  </g>
+  <g class="uml-action">
+    <rect x="136.0" y="758.0" width="256" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="264" y="786.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memasukkan Kode OTP</text>
+  </g>
+  <g class="uml-action">
+    <rect x="538.0" y="832.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="684" y="852.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memvalidasi Kode dan</text><text x="684" y="868.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Masa Berlaku OTP</text>
+  </g>
+  <g class="uml-diamond" data-cx="684" data-cy="928" data-r="18">
+    <polygon points="684,910 702,928 684,946 666,928" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="136.0" y="905.0" width="256" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="264" y="924.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menampilkan Pesan</text><text x="264" y="940.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Kode OTP Tidak Valid</text>
+  </g>
+  <g class="uml-diamond" data-cx="684" data-cy="994" data-r="16">
+    <polygon points="684,978 700,994 684,1010 668,994" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="994.0" y="970.0" width="264" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1126" y="990.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengirim Kode Otorisasi</text><text x="1126" y="1006.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Profil Akun</text>
+  </g>
+  <g class="uml-action">
+    <rect x="538.0" y="1040.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="684" y="1068.5" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menerbitkan Token JWT</text>
+  </g>
+  <g class="uml-action">
+    <rect x="136.0" y="1040.0" width="256" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="264" y="1060.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mengakses Dashboard</text><text x="264" y="1076.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Sesuai Role</text>
+  </g>
+  <g class="uml-diamond" data-cx="264" data-cy="1132" data-r="15">
+    <polygon points="264,1117 279,1132 264,1147 249,1132" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
   </g>
   <g class="uml-final">
-    <circle cx="219" cy="922" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <circle cx="219" cy="922" r="8" fill="#111827"/>
+    <circle cx="264" cy="1176" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <circle cx="264" cy="1176" r="8" fill="#111827"/>
   </g>
-  <g class="uml-action">
-    <rect x="958.0" y="218.0" width="294" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1105" y="238.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengautentikasi Akun Google</text><text x="1105" y="253.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Pengguna (OAuth 2.0)</text>
-  </g>
-  <g class="uml-action">
-    <rect x="958.0" y="386.0" width="294" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1105" y="406.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memvalidasi Tantangan Keamanan</text><text x="1105" y="421.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Cloudflare Turnstile</text>
-  </g>
-  <g class="uml-action">
-    <rect x="958.0" y="556.0" width="294" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1105" y="576.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengirimkan Surat Elektronik</text><text x="1105" y="591.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Berisi Kode OTP (Resend)</text>
-  </g>
-  <g class="uml-action">
-    <rect x="509.0" y="218.0" width="310" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="664" y="238.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memproses Kode Otorisasi Google</text><text x="664" y="253.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">dan Memuat Profil Akun</text>
-  </g>
-  <g class="uml-action">
-    <rect x="509.0" y="313.0" width="310" height="46" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="664" y="340.1" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memeriksa Token Verifikasi Anti-Bot</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="664,390 684,410 664,430 644,410" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="264,118;264,141">
+    <path d="M 264 118 L 264 141" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-diamond">
-    <polygon points="664,468 684,488 664,508 644,488" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="264,187;264,218">
+    <path d="M 264 187 L 264 218" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="431.0" y="554.0" width="218" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="540" y="576.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memverifikasi Kecocokan</text><text x="540" y="591.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Kata Sandi Terenkripsi</text>
+  <g class="uml-flow" data-pts="282,236;994,236">
+    <path d="M 282 236 L 994 236" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="478.0" y="216.5" width="96.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="526.0" y="228.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Google OAuth]</text>
   </g>
-  <g class="uml-diamond">
-    <polygon points="540,641 559,660 540,679 521,660" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="1258,236;1320,236;1320,994;1258,994">
+    <path d="M 1258 236 L 1314.0 236.0 Q 1320 236 1320.0 242.0 L 1320.0 988.0 Q 1320 994 1314.0 994.0 L 1258 994" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="674.0" y="554.0" width="224" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="786" y="576.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengenkripsi Kata Sandi &amp;</text><text x="786" y="591.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Membuat Kode OTP (5 Menit)</text>
+  <g class="uml-flow" data-pts="264,254;264,290">
+    <path d="M 264 254 L 264 290" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="266.0" y="263.5" width="144.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="338.0" y="275.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Email dan Kata Sandi]</text>
   </g>
-  <g class="uml-action">
-    <rect x="674.0" y="654.0" width="224" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="786" y="676.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memvalidasi Kecocokan dan</text><text x="786" y="691.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Masa Berlaku Kode OTP</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="786,741 805,760 786,779 767,760" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="392,314;538,314">
+    <path d="M 392 314 L 538 314" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="431.0" y="736.0" width="218" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="540" y="756.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menolak Permintaan &amp;</text><text x="540" y="771.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menampilkan Pesan Kesalahan</text>
-  </g>
-  <g class="uml-final">
-    <circle cx="540" cy="832" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <circle cx="540" cy="832" r="8" fill="#111827"/>
-  </g>
-  <g class="uml-action">
-    <rect x="684.0" y="822.0" width="204" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="786" y="842.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menerbitkan Token Akses</text><text x="786" y="857.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">JWT Stateless</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 219 120 L 219 147" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="830,314;994,314">
+    <path d="M 830 314 L 994 314" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 219 193 L 219 222" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1126,338;1126,392;702,392">
+    <path d="M 1126 338 L 1126.0 386.0 Q 1126 392 1120.0 392.0 L 702 392" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 239 242 L 386 242 L 386 198 L 1105 198 L 1105 218" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="392.3" y="179.0" width="125.4" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="455.0" y="191.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Google OAuth 2.0]</text>
+  <g class="uml-flow" data-pts="666,392;392,392">
+    <path d="M 666 392 L 392 392" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="481.0" y="372.5" width="90.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="526.0" y="384.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 958 242 L 819 242" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="136,392;48,392">
+    <path d="M 136 392 L 48 392" fill="none" stroke="#111827" stroke-width="1.6"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 664 266 L 664 286 L 906 286 L 906 846 L 888 846" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="684,410;684,446">
+    <path d="M 684 410 L 684 446" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="689.0" y="419.5" width="54.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="716.0" y="431.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Valid]</text>
+  </g>
+  <g class="uml-flow" data-pts="684,482;684,516">
+    <path d="M 684 482 L 684 516" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="691.0" y="490.5" width="54.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="718.0" y="502.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Login]</text>
+  </g>
+  <g class="uml-flow" data-pts="684,564;684,596">
+    <path d="M 684 564 L 684 596" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 219 262 L 219 311" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="216.0" y="277.0" width="138.0" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="285.0" y="289.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Email &amp; Kata Sandi]</text>
+  <g class="uml-flow" data-pts="666,614;392,614">
+    <path d="M 666 614 L 392 614" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="481.0" y="594.5" width="90.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="526.0" y="606.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 364 336 L 509 336" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="136,614;48,614">
+    <path d="M 136 614 L 48 614" fill="none" stroke="#111827" stroke-width="1.6"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 819 336 L 936 336 L 936 396 L 958 396" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <circle cx="48" cy="614" r="2.6" fill="#111827"/>
+  <g class="uml-flow" data-pts="684,632;684,656;78,656;78,994;668,994">
+    <path d="M 684 632 L 684.0 650.0 Q 684 656 678.0 656.0 L 84.0 656.0 Q 78 656 78.0 662.0 L 78.0 988.0 Q 78 994 84.0 994.0 L 668 994" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="569.0" y="637.5" width="54.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="596.0" y="649.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Valid]</text>
+  </g>
+  <g class="uml-flow" data-pts="702,464;888,464;888,668;684,668;684,682">
+    <path d="M 702 464 L 882.0 464.0 Q 888 464 888.0 470.0 L 888.0 662.0 Q 888 668 882.0 668.0 L 688.7 668.0 Q 684 668 684.0 672.7 L 684 682" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="744.0" y="444.5" width="84.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="786.0" y="456.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Registrasi]</text>
+  </g>
+  <g class="uml-flow" data-pts="830,706;994,706">
+    <path d="M 830 706 L 994 706" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 958 418 L 684 418" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1126,730;1126,782;392,782">
+    <path d="M 1126 730 L 1126.0 776.0 Q 1126 782 1120.0 782.0 L 392 782" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 644 410 L 426 410 L 426 760 L 431 760" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="483.1" y="391.0" width="93.9" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="530.0" y="403.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 664 430 L 664 468" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="670.0" y="440.0" width="56.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="698.0" y="452.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Valid]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 644 488 L 540 488 L 540 554" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="564.0" y="469.0" width="56.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="592.0" y="481.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Login]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 540 606 L 540 641" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="264,806;264,856;538,856">
+    <path d="M 264 806 L 264.0 850.0 Q 264 856 270.0 856.0 L 538 856" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 540 679 L 540 736" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="539.0" y="697.0" width="93.9" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="586.0" y="709.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 540 784 L 540 818" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="684,880;684,910">
+    <path d="M 684 880 L 684 910" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 559 660 L 656 660 L 656 846 L 684 846" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="578.0" y="641.0" width="56.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="606.0" y="653.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Valid]</text>
+  <g class="uml-flow" data-pts="666,928;392,928">
+    <path d="M 666 928 L 392 928" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="481.0" y="908.5" width="90.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="526.0" y="920.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 684 488 L 786 488 L 786 554" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="688.2" y="469.0" width="87.6" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="732.0" y="481.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Registrasi]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 898 580 L 958 580" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="136,928;108,928;108,782;136,782">
+    <path d="M 136 928 L 114.0 928.0 Q 108 928 108.0 922.0 L 108.0 788.0 Q 108 782 114.0 782.0 L 136 782" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 1105 556 L 1105 526 L 219 526 L 219 625" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="684,946;684,978">
+    <path d="M 684 946 L 684 978" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="689.0" y="953.5" width="54.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="716.0" y="965.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Valid]</text>
+  </g>
+  <g class="uml-flow" data-pts="994,994;700,994">
+    <path d="M 994 994 L 700 994" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 359 650 L 394 650 L 394 540 L 668 540 L 668 680 L 674 680" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="684,1010;684,1040">
+    <path d="M 684 1010 L 684 1040" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 786 706 L 786 741" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="538,1064;392,1064">
+    <path d="M 538 1064 L 392 1064" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 805 760 L 896 760 L 896 896 L 380 896 L 380 666 L 359 666" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="785.6" y="739.0" width="112.8" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="842.0" y="751.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Kode OTP Salah]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 786 779 L 786 822" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="791.4" y="791.0" width="81.3" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="832.0" y="803.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[OTP Valid]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 786 870 L 786 878 L 400 878 L 400 846 L 364 846" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="264,1088;264,1117">
+    <path d="M 264 1088 L 264 1117" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 219 871 L 219 908" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="48,392;48,1132;249,1132">
+    <path d="M 48 392 L 48.0 1126.0 Q 48 1132 54.0 1132.0 L 249 1132" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    
+  </g>
+  <g class="uml-flow" data-pts="264,1147;264,1162">
+    <path d="M 264 1147 L 264 1162" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
 </svg>
@@ -864,166 +1081,169 @@
       <div>
         <span class="badge">Gambar 3.6</span>
         <h2>Activity Diagram Pemindaian dan Validasi Tiket Elektronik</h2>
-        <p>Notasi Standar UML 2.5: 3 Swimlane Vertikal (Staf Pemeriksa Tiket, Gerbang Layanan, dan Layanan Tiket) dengan verifikasi JWT, validasi tanda tangan HMAC-SHA256, pembaruan kehadiran atomik, serta Merge Node.</p>
+        <p>Pemodelan alur pemeriksaan tiket elektronik pada gerbang acara melalui verifikasi peran pemeriksa, validasi tanda tangan kode QR, dan pencatatan kehadiran atomik.</p>
       </div>
       <div class="actions">
-        <button class="primary" onclick="downloadPng('fig-3-6', '04-activity-pemindaian-tiket.png')">Unduh PNG (HD 3×)</button>
+        <button class="primary" onclick="downloadPng('fig-3-6', '04-activity-pemindaian-tiket.png')">Unduh PNG</button>
         <a class="btn" href="./04-activity-pemindaian-tiket.svg" download="04-activity-pemindaian-tiket.svg">Unduh SVG</a>
       </div>
     </div>
     <div class="canvas-wrap">
       
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="950" viewBox="0 0 1320 950" fill="none">
   <title>Gambar 3.6 - Activity Diagram Pemindaian dan Validasi Tiket Elektronik</title>
   <defs>
-    <!-- Panah terbuka standar UML (Open Arrowhead untuk Control Flow & Dependency) -->
+    <!-- Open Arrowhead Standar UML 2.5 untuk Dependency «include» / «extend» -->
     <marker id="uml-arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 1.5 2 L 10.5 6 L 1.5 10" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <!-- Panah solid tajam untuk Activity Control Flow -->
-    <marker id="act-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 10.5 6 L 1 10.2 Z" fill="#111827"/>
+    <!-- Panah Tajam Bersih untuk Activity Control Flow -->
+    <marker id="act-arrow" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.2 2 L 10.5 6 L 1.2 10 L 3.2 6 Z" fill="#111827"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1280" height="780" fill="#FFFFFF"/>
-  <g class="uml-swimlanes"><rect x="24" y="20" width="1232" height="740" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><rect x="24" y="20" width="1232" height="54" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/><text x="219" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Staf Pemeriksa Tiket</text><text x="219" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Check-in Staff)</text><line x1="414" y1="20" x2="414" y2="760" stroke="#111827" stroke-width="1.6"/><text x="604" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Gerbang Layanan</text><text x="604" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(API Gateway)</text><line x1="794" y1="20" x2="794" y2="760" stroke="#111827" stroke-width="1.6"/><text x="1025" y="43.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">Layanan Tiket</text><text x="1025" y="59.4" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111827" text-anchor="middle">(Ticket Service &amp; Basis Data)</text></g>
-  <circle cx="219" cy="110" r="12" fill="#111827"/>
+  <rect x="0" y="0" width="1320" height="950" fill="#FFFFFF"/>
+  <g class="uml-swimlanes"><rect x="24" y="20" width="1272" height="910" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><rect x="24" y="20" width="1272" height="56" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/><text x="222" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Check-in Staff</text><line class="lane-sep" x1="420" y1="20" x2="420" y2="930" stroke="#111827" stroke-width="1.6"/><text x="606" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">API Gateway</text><line class="lane-sep" x1="792" y1="20" x2="792" y2="930" stroke="#111827" stroke-width="1.6"/><text x="1044" y="52.9" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Ticket Service</text></g>
+  <circle class="uml-initial" cx="222" cy="108" r="12" fill="#111827"/>
   <g class="uml-action">
-    <rect x="74.0" y="153.0" width="290" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="219" y="174.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memilih Acara yang Ditugaskan</text><text x="219" y="189.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">pada Antarmuka Pemindai</text>
+    <rect x="74.0" y="146.0" width="296" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="222" y="166.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memilih Event pada</text><text x="222" y="182.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Halaman Scanner</text>
   </g>
   <g class="uml-action">
-    <rect x="74.0" y="237.0" width="290" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="219" y="258.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memindai Kode QR Tiket atau</text><text x="219" y="273.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memasukkan Kode Tiket</text>
+    <rect x="74.0" y="224.0" width="296" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="222" y="244.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memindai QR Code atau</text><text x="222" y="260.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memasukkan Kode Tiket</text>
   </g>
   <g class="uml-action">
-    <rect x="74.0" y="611.0" width="290" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="219" y="632.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menerima dan Menampilkan</text><text x="219" y="647.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Status Validasi Pemeriksaan Tiket</text>
+    <rect x="460.0" y="224.0" width="292" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="606" y="244.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memverifikasi Token JWT</text><text x="606" y="260.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">dan Role Staff</text>
+  </g>
+  <g class="uml-diamond" data-cx="606" data-cy="328" data-r="18">
+    <polygon points="606,310 624,328 606,346 588,328" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="465.0" y="388.0" width="282" height="48" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="606" y="408.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menolak Permintaan</text><text x="606" y="424.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Tanpa Otorisasi</text>
+  </g>
+  <g class="uml-action">
+    <rect x="874.0" y="303.0" width="340" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1044" y="324.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memverifikasi Signature</text><text x="1044" y="340.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">QR Code dan ID Event</text>
+  </g>
+  <g class="uml-diamond" data-cx="1044" data-cy="412" data-r="18">
+    <polygon points="1044,394 1062,412 1044,430 1026,412" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="812.0" y="471.0" width="196" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="910" y="492.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mencatat Scan</text><text x="910" y="508.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Tidak Valid</text>
+  </g>
+  <g class="uml-action">
+    <rect x="1066.0" y="471.0" width="204" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1168" y="492.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Memperbarui Status Check-in</text><text x="1168" y="508.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Secara Atomik</text>
+  </g>
+  <g class="uml-diamond" data-cx="1168" data-cy="576" data-r="18">
+    <polygon points="1168,558 1186,576 1168,594 1150,576" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="852.0" y="631.0" width="196" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="950" y="652.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mencatat Scan</text><text x="950" y="668.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Duplikat</text>
+  </g>
+  <g class="uml-action">
+    <rect x="1066.0" y="631.0" width="204" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="1168" y="652.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Mencatat Check-in</text><text x="1168" y="668.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Valid</text>
+  </g>
+  <g class="uml-diamond" data-cx="950" data-cy="736" data-r="15">
+    <polygon points="950,721 965,736 950,751 935,736" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-diamond" data-cx="222" data-cy="772" data-r="15">
+    <polygon points="222,757 237,772 222,787 207,772" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  </g>
+  <g class="uml-action">
+    <rect x="74.0" y="813.0" width="296" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <text x="222" y="834.7" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Menampilkan Hasil</text><text x="222" y="850.2" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="12.8" font-weight="400" fill="#111827" text-anchor="middle">Validasi E-Ticket</text>
   </g>
   <g class="uml-final">
-    <circle cx="219" cy="716" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
-    <circle cx="219" cy="716" r="8" fill="#111827"/>
+    <circle cx="222" cy="904" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+    <circle cx="222" cy="904" r="8" fill="#111827"/>
   </g>
-  <g class="uml-action">
-    <rect x="459.0" y="237.0" width="290" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="604" y="258.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memverifikasi Token Akses JWT</text><text x="604" y="273.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">dan Hak Akses Peran Pemeriksa</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="604,324 624,344 604,364 584,344" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="222,120;222,146">
+    <path d="M 222 120 L 222 146" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="464.0" y="419.0" width="280" height="50" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="604" y="440.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Menolak Permintaan</text><text x="604" y="455.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Tanpa Otorisasi (HTTP 401/403)</text>
-  </g>
-  <g class="uml-action">
-    <rect x="860.0" y="318.0" width="330" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1025" y="340.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memverifikasi Tanda Tangan Kriptografi</text><text x="1025" y="355.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">HMAC-SHA256 dan Identitas Acara</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="1025,408 1045,428 1025,448 1005,428" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="222,194;222,224">
+    <path d="M 222 194 L 222 224" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="818.0" y="494.0" width="198" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="917" y="516.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mencatat Riwayat</text><text x="917" y="531.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Pemindaian Tidak Sah</text>
-  </g>
-  <g class="uml-action">
-    <rect x="1022.0" y="494.0" width="210" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1127" y="516.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Memperbarui Status Kehadiran</text><text x="1127" y="531.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Tiket Secara Atomik</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="1127,580 1147,600 1127,620 1107,600" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="370,248;460,248">
+    <path d="M 370 248 L 460 248" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-action">
-    <rect x="818.0" y="650.0" width="198" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="917" y="672.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mencatat Pemindaian Duplikat</text><text x="917" y="687.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">dan Menolak Akses Masuk</text>
-  </g>
-  <g class="uml-action">
-    <rect x="1022.0" y="650.0" width="210" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
-    <text x="1127" y="672.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mencatat Kehadiran Valid &amp;</text><text x="1127" y="687.6" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#111827" text-anchor="middle">Mengizinkan Akses Masuk</text>
-  </g>
-  <g class="uml-diamond">
-    <polygon points="219,544 235,560 219,576 203,560" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+  <g class="uml-flow" data-pts="606,272;606,310">
+    <path d="M 606 272 L 606 310" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 219 122 L 219 153" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="606,346;606,388">
+    <path d="M 606 346 L 606 388" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="609.0" y="358.5" width="90.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="654.0" y="370.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
+  </g>
+  <g class="uml-flow" data-pts="606,436;606,724;222,724;222,757">
+    <path d="M 606 436 L 606.0 718.0 Q 606 724 600.0 724.0 L 228.0 724.0 Q 222 724 222.0 730.0 L 222 757" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 219 203 L 219 237" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="624,328;874,328">
+    <path d="M 624 328 L 874 328" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="721.0" y="308.5" width="54.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="748.0" y="320.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Valid]</text>
+  </g>
+  <g class="uml-flow" data-pts="1044,353;1044,394">
+    <path d="M 1044 353 L 1044 394" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 364 262 L 459 262" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1026,412;910,412;910,471">
+    <path d="M 1026 412 L 916.0 412.0 Q 910 412 910.0 418.0 L 910 471" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="918.0" y="392.5" width="96.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="966.0" y="404.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Tidak Sesuai]</text>
+  </g>
+  <g class="uml-flow" data-pts="910,521;910,548;822,548;822,736;935,736">
+    <path d="M 910 521 L 910.0 542.0 Q 910 548 904.0 548.0 L 828.0 548.0 Q 822 548 822.0 554.0 L 822.0 730.0 Q 822 736 828.0 736.0 L 935 736" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 604 287 L 604 324" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1062,412;1168,412;1168,471">
+    <path d="M 1062 412 L 1162.0 412.0 Q 1168 412 1168.0 418.0 L 1168 471" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="1086.0" y="392.5" width="60.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="1116.0" y="404.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Sesuai]</text>
+  </g>
+  <g class="uml-flow" data-pts="1168,521;1168,558">
+    <path d="M 1168 521 L 1168 558" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 604 364 L 604 419" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="605.0" y="381.0" width="93.9" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="652.0" y="393.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Tidak Valid]</text>
+  <g class="uml-flow" data-pts="1150,576;950,576;950,631">
+    <path d="M 1150 576 L 956.0 576.0 Q 950 576 950.0 582.0 L 950 631" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="993.0" y="556.5" width="114.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="1050.0" y="568.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Sudah Digunakan]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 604 469 L 604 560 L 235 560" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="950,681;950,721">
+    <path d="M 950 681 L 950 721" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 624 344 L 860 344" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="714.0" y="325.0" width="56.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="742.0" y="337.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Valid]</text>
+  <g class="uml-flow" data-pts="1168,594;1168,631">
+    <path d="M 1168 594 L 1168 631" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
+    <rect x="1175.0" y="603.5" width="114.0" height="16.5" rx="3.5" fill="#FFFFFF"/>
+    <text x="1232.0" y="615.8" font-family="&quot;Times New Roman&quot;, Times, Georgia, serif" font-size="11.8" font-weight="400" fill="#111827" text-anchor="middle">[Belum Digunakan]</text>
   </g>
-  <g class="uml-flow">
-    <path d="M 1025 370 L 1025 408" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="1168,681;1168,736;965,736">
+    <path d="M 1168 681 L 1168.0 730.0 Q 1168 736 1162.0 736.0 L 965 736" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 1005 428 L 917 428 L 917 494" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="906.9" y="409.0" width="100.2" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="957.0" y="421.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Tidak Sesuai]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 818 520 L 804 520 L 804 560 L 235 560" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="950,751;950,772;237,772">
+    <path d="M 950 751 L 950.0 766.0 Q 950 772 944.0 772.0 L 237 772" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 1045 428 L 1127 428 L 1127 494" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="1057.8" y="409.0" width="62.4" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="1089.0" y="421.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Sesuai]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 1127 546 L 1127 580" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="222,787;222,813">
+    <path d="M 222 787 L 222 813" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
-  <g class="uml-flow">
-    <path d="M 1107 600 L 917 600 L 917 650" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="955.5" y="581.0" width="119.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="1015.0" y="593.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Sudah Digunakan]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 1127 620 L 1127 650" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    <rect x="1133.5" y="626.0" width="119.1" height="17" rx="3" fill="#FFFFFF"/>
-    <text x="1193.0" y="638.5" font-family="Inter, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#111827" text-anchor="middle">[Belum Digunakan]</text>
-  </g>
-  <g class="uml-flow">
-    <path d="M 917 702 L 917 732 L 394 732 L 394 560 L 235 560" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 1127 702 L 1127 732 L 394 732" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 219 576 L 219 611" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
-    
-  </g>
-  <g class="uml-flow">
-    <path d="M 219 661 L 219 702" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+  <g class="uml-flow" data-pts="222,863;222,890">
+    <path d="M 222 863 L 222 890" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#act-arrow)"/>
     
   </g>
 </svg>
@@ -1068,6 +1288,7 @@
     function downloadAllPng() {
       const items = [
         ['fig-3-1', 'Gambar_3.1_Use_Case_Farnovix.png'],
+        ['fig-3-2', 'Gambar_3.2_Arsitektur_Microservices_Farnovix.png'],
         ['fig-3-4', 'Gambar_3.4_Activity_Pemesanan_Tiket.png'],
         ['fig-3-5', 'Gambar_3.5_Activity_Registrasi_Autentikasi.png'],
         ['fig-3-6', 'Gambar_3.6_Activity_Pemindaian_Tiket.png'],
